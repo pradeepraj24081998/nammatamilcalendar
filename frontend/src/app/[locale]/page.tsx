@@ -2,13 +2,13 @@ import React from 'react';
 import Link from 'next/link';
 import { fetchTodayCalendar, fetchDayCalendar, fetchUpcomingFestivals } from '@/lib/api';
 import { DailyCalendarCard } from '@/components/calendar/DailyCalendarCard';
+import { DailyAstroSummaryCard } from '@/components/calendar/DailyAstroSummaryCard';
 import { DateSelector } from '@/components/calendar/DateSelector';
 import { AdContainer } from '@/components/ui/AdContainer';
 import { AgalVilakkuLoader } from '@/components/ui/AgalVilakkuLoader';
-import { TempleBellIcon, AgalVilakkuIcon, AuspiciousSunIcon } from '@/components/ui/CalendarIcons';
+import { TempleBellIcon } from '@/components/ui/CalendarIcons';
 import { Locale } from '@/lib/types';
-import { getDictionary } from '@/lib/i18n';
-import { Sparkles, ArrowRight, Calendar, Heart, Compass, BookOpen, Wrench, HelpCircle, ArrowLeftRight, Clock } from 'lucide-react';
+import { Sparkles, ArrowRight, Calendar, Heart, Compass, BookOpen, HelpCircle, ArrowLeftRight, Clock } from 'lucide-react';
 import { getTodayISTString } from '@/lib/dateUtils';
 import {
   translateObservanceList,
@@ -56,7 +56,6 @@ export default async function HomePage({
   const resolvedParams = await params;
   const locale: Locale = resolvedParams.locale === 'en' ? 'en' : 'ta';
   const isTa = locale === 'ta';
-  const dict = getDictionary(locale);
 
   // Fetch today's calendar data
   let dayData = await fetchTodayCalendar();
@@ -151,6 +150,9 @@ export default async function HomePage({
 
       {/* 1. Date Navigation */}
       <DateSelector currentDateStr={currentDateStr} locale={locale} />
+
+      {/* 1b. Astrological Day Summary (shown by default on homepage too) */}
+      <DailyAstroSummaryCard day={dayData} locale={locale} />
 
       {/* 2. Main Daily Calendar Sheet */}
       <DailyCalendarCard day={dayData} locale={locale} />
