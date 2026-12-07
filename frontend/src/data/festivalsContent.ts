@@ -98,7 +98,7 @@ export const FESTIVALS_DATA: Record<string, FestivalDetail> = {
     faqs: [
       {
         questionTa: 'தைப்பொங்கல் வைக்க உகந்த சுப நேரம் எது?',
-        answerTa: 'தை 1-ஆம் நாள் காலை சூரிய உதயம் முடிந்த நSafe Nalla Neram அல்லது கௌரி நல்ல நேரத்தில் பொங்கல் வைப்பது சிறந்தது. ராகு காலம் மற்றும் எமகண்ட நேரங்களைத் தவிர்த்து காலையில் வைப்பது மங்களகரமானது.',
+        answerTa: 'தை 1-ஆம் நாள் காலை சூரிய உதயம் முடிந்த நல்ல நேரம் அல்லது கௌரி நல்ல நேரத்தில் பொங்கல் வைப்பது சிறந்தது. ராகு காலம் மற்றும் எமகண்ட நேரங்களைத் தவிர்த்து காலையில் வைப்பது மங்களகரமானது.',
         questionEn: 'What is the auspicious time for boiling Pongal?',
         answerEn: 'It is traditional to boil Pongal during the morning Nalla Neram or auspicious Gowri Horai shortly after sunrise, avoiding inauspicious Rahu Kalam and Yamagandam.',
       },
@@ -591,6 +591,372 @@ export const FESTIVALS_DATA: Record<string, FestivalDetail> = {
         answerTa: 'வேல் என்பது வெறும் ஆயுதம் அல்ல; அது ஆன்மாவின் அறியாமையை வேரறுக்கும் "ஞானசக்தி" ஆகும். பார்வதி தேவி தன் ஆற்றலை வேலாகத் தந்ததால் தைப்பூசத்தில் வேலுக்கு விசேஷ அபிஷேகம் செய்யப்படுகிறது.',
         questionEn: 'Why is the Vel revered on Thai Poosam?',
         answerEn: 'The Vel represents the sharp, broad, and penetrating intellect of divine wisdom (Gnana Sakthi) gifted by Mother Parvati to eradicate the darkness of ego and illusion.',
+      },
+    ],
+  },
+
+  'maha-shivaratri': {
+    slug: 'maha-shivaratri',
+    nameTa: 'மஹா சிவராத்திரி (Maha Shivaratri)',
+    nameEn: 'Maha Shivaratri (The Great Night of Lord Shiva)',
+    subtitleTa: 'மாசி மாத தேய்பிறை சதுர்த்தசி, நான்கு கால சிவபூஜை & இரவு விழிப்பு வழிபாடு',
+    subtitleEn: 'Four-Quarter Night Vigil, Rudrabhishekam, and Spiritual Awakening in Masi',
+    tamilMonthSeasonTa: 'மாசி மாதம் தேய்பிறை சதுர்த்தசி இரவு',
+    tamilMonthSeasonEn: 'Masi Month Krishna Paksha Chaturdashi',
+    dates: {
+      year2026: { gregorian: '15 பிப்ரவரி 2026 (ஞாயிறு)', tamil: 'மாசி 3, விசுவாவசு ஆண்டு', day: 'மஹா சிவராத்திரி' },
+      year2027: { gregorian: '06 மார்ச் 2027 (சனி)', tamil: 'மாசி 22, பராபவ ஆண்டு', day: 'மஹா சிவராத்திரி' },
+    },
+    significanceTa:
+      'மஹா சிவராத்திரி என்பது ஆன்மாக்கள் சிவபெருமானுடன் ஒன்றிணையும் மிக உன்னதமான இரவாகும். மாசி மாத தேய்பிறை சதுர்த்தசி இரவில், சிவபெருமான் அடிமுடி காணாத அக்னிப் பிழம்பாக (லிங்கோத்பவர்) தோன்றிய திருநாள் இதுவாகும். அன்று இரவு முழுவதும் கண்விழித்து நான்கு கால பூஜைகளில் பங்கேற்று பஞ்சாட்சர மந்திரம் ("ஓம் நமசிவாய") உச்சரிப்பதன் மூலம் மனமாசுகள் நீங்கி ஆன்ம ஞானம் கிடைக்கும் என்பது ஐதீகம்.',
+    significanceEn:
+      'Maha Shivaratri is the supreme night dedicated to Lord Shiva, observed on the 14th waning lunar day of the Tamil month Masi. It commemorates the cosmic manifestation of Shiva as an infinite pillar of light (Lingodbhava). Devotees stay awake through all four nocturnal watches (Yamas), chanting "Om Namah Shivaya" and offering sacred Bilva leaves.',
+    celebrationTamilNaduTa:
+      'திருவண்ணாமலை, சிதம்பரம், தஞ்சை பெரிய கோயில், இராமேஸ்வரம் மற்றும் மயிலாப்பூர் கபாலீஸ்வரர் கோயில்களில் மாலை 6 மணி முதல் மறுநாள் காலை 6 மணி வரை நான்கு கால அபிஷேக ஆராதனைகள் விமரிசையாக நடைபெறும். நள்ளிரவு 11:30 முதல் 12:30 மணிக்கு நடுநிசி லிங்கோத்பவ தரிசனம் காண்பது மிகவும் புண்ணியமாகக் கருதப்படுகிறது.',
+    celebrationTamilNaduEn:
+      'Temples across Tamil Nadu—including Tiruvannamalai, Chidambaram, Thanjavur Brihadeeswarar, and Rameshwaram—stay open throughout the night for four successive Yama Poojas. Thousands gather at midnight for Lingodbhava Darisanam accompanied by Tirumurai hymns and classical Bharatanatyam Natyanjali.',
+    ritualsTa: [
+      'மஹா சிவராத்திரி அன்று உபவாசம் (பால், பழம் மட்டும்) இருந்து உடல் மனத் தூய்மை பேணுதல்.',
+      'முதல் காலம் (மாலை 6-9), இரண்டாம் காலம் (இரவு 9-12), மூன்றாம் காலம் (12-3), நான்காம் காலம் (3-6) என நான்கு கால பூஜை செய்தல்.',
+      'சிவலிங்கத்திற்குப் பசும்பால், தயிர், தேன், பன்னீர், இளநீர், சந்தனம் ஆகியவற்றால் அபிஷேகம் செய்து வில்வ இலை சமர்ப்பித்தல்.',
+      'தேவாரம், திருவாசகம் (சிவபுராணம்) பாராயணம் செய்து இரவு முழுவதும் கண் விழித்திருத்தல்.',
+    ],
+    ritualsEn: [
+      'Observe daytime fasting on light fruits and milk while maintaining meditative silence.',
+      'Participate in all four nocturnal Yama Poojas spanning 6 PM to 6 AM.',
+      'Offer Panchamirtham, milk, honey, and fresh three-leafed Bilva garlands to Shiva Lingam.',
+      'Chant Sivapuranam, Thevaram hymns, and Rudram through the sacred midnight vigil.',
+    ],
+    traditionalFoodsTa: [
+      'பால், பழம், இளநீர் மற்றும் உலர் திராட்சை நைவேத்தியம்',
+      'சர்க்கரை வள்ளிக்கிழங்கு & வேர்க்கடலை விரத உணவு',
+      'மறுநாள் காலை அகத்திக் கீரை மற்றும் பாசிப்பருப்பு சாம்பார் பாரணை',
+    ],
+    traditionalFoodsEn: [
+      'Fresh milk, bananas, tender coconut, and palm sugar offerings',
+      'Steamed sweet potato and roasted peanuts for light vigil sustenance',
+      'Next-morning Parana breakfast with Agathi greens and moong dal',
+    ],
+    dosTa: [
+      'நள்ளிரவு லிங்கோத்பவ வேளையில் வில்வ இலை சமர்ப்பித்து ஓம் நமசிவாய ஜபிக்கவும்.',
+      'அன்னதானம் அல்லது பசு மாட்டிற்கு அகத்திக் கீரை வழங்குங்கள்.',
+    ],
+    dosEn: [
+      'Meditate with calm breath during the midnight Lingodbhava window.',
+      'Offer food charity or green fodder to cows the following morning.',
+    ],
+    dontsTa: [
+      'விரத நாளில் பகலில் உறங்குவதையும் கோபப்படுவதையும் தவிர்க்கவும்.',
+    ],
+    dontsEn: [
+      'Avoid daytime naps, harsh speech, or heavy meals during the night vigil.',
+    ],
+    faqs: [
+      {
+        questionTa: 'மஹா சிவராத்திரியில் வில்வ இலை ஏன் முக்கியமானது?',
+        answerTa: 'மூன்று இதழ்கள் கொண்ட வில்வ இலை இச்சா சக்தி, கிரியா சக்தி, ஞான சக்தி ஆகிய மூன்றையும் குறிக்கிறது; சிவபெருமானுக்கு மிகவும் உகந்த அர்ச்சனைப் பொருளாகும்.',
+        questionEn: 'Why are Bilva (Bael) leaves offered to Lord Shiva on Shivaratri?',
+        answerEn: 'The trifoliate Bilva leaf symbolizes the three divine powers (Iccha, Kriya, Gnana) and has cooling spiritual resonance cherished in Shaiva worship.',
+      },
+    ],
+  },
+
+  'panguni-uthiram': {
+    slug: 'panguni-uthiram',
+    nameTa: 'பங்குனி உத்திரம் (Panguni Uthiram)',
+    nameEn: 'Panguni Uthiram (Celestial Wedding Festival)',
+    subtitleTa: 'தெய்வீகத் திருக்கல்யாண விழா, முருகன் திருத்தலக் காவடி & குலதெய்வ வழிபாடு',
+    subtitleEn: 'Divine Marriages of Parvati-Shiva, Murugan-Deivanai & Andal-Ranganathar',
+    tamilMonthSeasonTa: 'பங்குனி மாதம் உத்திர நட்சத்திரம் & பௌர்ணமி கூடும் சுப நாள்',
+    tamilMonthSeasonEn: 'Panguni Month Full Moon & Uthiram Nakshatra',
+    dates: {
+      year2026: { gregorian: '01 ஏப்ரல் 2026 (புதன்)', tamil: 'பங்குனி 18, விசுவாவசு ஆண்டு', day: 'பங்குனி உத்திரம்' },
+      year2027: { gregorian: '22 மார்ச் 2027 (திங்கள்)', tamil: 'பங்குனி 8, பராபவ ஆண்டு', day: 'பங்குனி உத்திரம்' },
+    },
+    significanceTa:
+      'பங்குனி மாதத்தில் பௌர்ணமியும் உத்திர நட்சத்திரமும் இணையும் திருநாளே "பங்குனி உத்திரம்" ஆகும். காஞ்சியில் சிவன்-பார்வதி திருக்கல்யாணம், திருப்பரங்குன்றத்தில் முருகன்-தெய்வானை திருக்கல்யாணம், மதுரையில் மீனாட்சி-சுந்தரேஸ்வரர், ஸ்ரீரங்கத்தில் ஆண்டாள்-ரங்கமன்னார், மற்றும் ராமர்-சீதை திருக்கல்யாணம் எனப் பல தெய்வத் திருமணங்கள் நிகழ்ந்த புனித நாள் இதுவாகும். மேலும் கிராமப்புறங்களில் குலதெய்வக் கோயில்களுக்குச் சென்று பொங்கல் வைத்து வழிபடும் மிக முக்கியமான நாளாகத் திகழ்கிறது.',
+    significanceEn:
+      'Panguni Uthiram celebrates the sacred confluence of Full Moon and Uthiram star in the final Tamil month of Panguni. Regarded as the day of celestial weddings—Shiva & Parvati, Murugan & Deivanai, Rama & Sita, and Andal & Ranganathar—it is also the paramount day for Tamil families to visit ancestral Kuladeivam temples.',
+    celebrationTamilNaduTa:
+      'பழனி, திருப்பரங்குன்றம், திருச்செந்தூர், சுவாமிமலை மற்றும் மயிலாப்பூர் கபாலீஸ்வரர் கோயில்களில் 10 நாள் பிரம்மோற்சவம், தேரோட்டம் மற்றும் திருக்கல்யாண வைபவங்கள் வெகு விமரிசையாக நடைபெறும். குடும்பத்தினர் தங்கள் பூர்வீக கிராமத்தில் உள்ள குலதெய்வக் கோயிலுக்குச் சென்று பொங்கல் இட்டு வழிபடுவர்.',
+    celebrationTamilNaduEn:
+      'Grand temple chariot processions and celestial wedding ceremonies draw lakhs of devotees across Palani, Thirupparankundram, Mylapore, and Srirangam. Families travel to ancestral village Kuladeivam shrines to cook traditional Pongal in thanksgiving.',
+    ritualsTa: [
+      'அதிகாலையில் நீராடி குலதெய்வம் மற்றும் முருகப்பெருமானை வணங்கிப் பொங்கல் வைத்தல்.',
+      'திருமணத் தடை நீங்கவும் இல்லற ஒற்றுமை சிறக்கவும் கல்யாண சுந்தரேஸ்வரர் அல்லது முருகன் திருக்கல்யாண தரிசனம் காணுதல்.',
+      'அருணகிரிநாதர் திருப்புகழ் மற்றும் கல்யாண மாலைப் பாடல்கள் பாடுதல்.',
+    ],
+    ritualsEn: [
+      'Offer fresh Pongal and prayers at ancestral Kuladeivam or neighborhood Murugan/Shiva temples.',
+      'Witness divine Thirukalyanam rituals for family harmony and marital blessings.',
+      'Recite Thiruppugazh hymns and share temple prasadam with neighbors.',
+    ],
+    traditionalFoodsTa: [
+      'குலதெய்வ நைவேத்திய சர்க்கரைப் பொங்கல் & வெண்பொங்கல்',
+      'பானகம், நீர்மோர் & வடை பாயாசம்',
+    ],
+    traditionalFoodsEn: [
+      'Temple-style Sakkarai Pongal and Ven Pongal',
+      'Spiced jaggery Paanakam, Neer-Mor, and Paruppu Payasam',
+    ],
+    dosTa: [
+      'பங்குனி உத்திரத்தன்று குடும்பத்துடன் குலதெய்வ வழிபாடு செய்வது மிகவும் சிறப்பு.',
+    ],
+    dosEn: [
+      'Honor ancestral Kuladeivam traditions with family elders.',
+    ],
+    dontsTa: [
+      'இல்லற ஒற்றுமைக்கு உகந்த நாளில் குடும்பப் பெரியவர்களிடம் மனஸ்தாபம் கொள்ளாதீர்கள்.',
+    ],
+    dontsEn: [
+      'Avoid family discord and maintain harmonious gratitude.',
+    ],
+    faqs: [
+      {
+        questionTa: 'பங்குனி உத்திரம் திருமணத் தடை நீங்க உதவுமா?',
+        answerTa: 'ஆம், தெய்வத் திருமணங்கள் பல நிகழ்ந்த நாள் என்பதால் அன்று சிவபார்வதி மற்றும் முருகன்-தெய்வானை திருக்கல்யாணத்தை தரிசிப்பதும் கல்யாண மாலை பாராயணம் செய்வதும் திருமண பாக்கியம் தரும் என்பது நம்பிக்கை.',
+        questionEn: 'Why is Panguni Uthiram important for marriage blessings?',
+        answerEn: 'Because multiple divine weddings occurred on Panguni Uthiram, participating in temple Thirukalyanam rituals is traditionally believed to bless unmarried seekers with harmonious matches.',
+      },
+    ],
+  },
+
+  'chitra-pournami': {
+    slug: 'chitra-pournami',
+    nameTa: 'சித்ரா பௌர்ணமி (Chitra Pournami)',
+    nameEn: 'Chitra Pournami (Chithirai Full Moon & Kallazhagar Festival)',
+    subtitleTa: 'சித்திரகுப்தர் வழிபாடு, மதுரை கள்ளழகர் வைகை ஆற்றில் இறங்கும் பெருவிழா',
+    subtitleEn: 'Chitragupta Worship, Madurai Kallazhagar River Entry & Tiruvannamalai Girivalam',
+    tamilMonthSeasonTa: 'சித்திரை மாதம் சித்திரை நட்சத்திரம் & பௌர்ணமி தினம்',
+    tamilMonthSeasonEn: 'Chithirai Month Full Moon (Chithirai Star)',
+    dates: {
+      year2026: { gregorian: '01 மே 2026 (வெள்ளி)', tamil: 'சித்திரை 18, பராபவ ஆண்டு', day: 'சித்ரா பௌர்ணமி' },
+      year2027: { gregorian: '20 ஏப்ரல் 2027 (செவ்வாய்)', tamil: 'சித்திரை 7, பிலவங்க ஆண்டு', day: 'சித்ரா பௌர்ணமி' },
+    },
+    significanceTa:
+      'சித்திரை மாதத்தில் சித்திரை நட்சத்திரத்தோடு கூடிய பௌர்ணமியே "சித்ரா பௌர்ணமி" ஆகும். மனிதர்களின் நன்மை தீமைக் கணக்குகளை எழுதும் "சித்திரகுப்தர்" அவதரித்த திருநாள் இதுவாகும். மேலும் மதுரையில் கள்ளழகர் தங்கக் குதிரை வாகனத்தில் வைகை ஆற்றில் இறங்கும் உலகப் பிரசித்தி பெற்ற சித்திரைத் திருவிழாவின் சிகர நிகழ்ச்சியும் அன்று நடைபெறுகிறது.',
+    significanceEn:
+      'Chitra Pournami marks the first Full Moon of the Tamil New Year, coinciding with Chithirai Nakshatra. It honors Chitragupta, the celestial keeper of karmic records, and serves as the grand climax of Madurai’s Chithirai Festival when Lord Kallazhagar enters the Vaigai River on a golden horse.',
+    celebrationTamilNaduTa:
+      'காஞ்சிபுரத்தில் உள்ள சித்திரகுப்தர் ஆலயத்தில் விசேஷ பூஜைகள் நடைபெறும். வீடுகளில் உப்பில்லாத சர்க்கரைப் பொங்கல் அல்லது சித்ரான்னங்கள் படைத்து, புத்தகமும் பேனாவும் வைத்து வழிபடுவர். திருவண்ணாமலையில் பல லட்சம் பக்தர்கள் பௌர்ணமி கிரிவலம் வருவார்கள்.',
+    celebrationTamilNaduEn:
+      'In Kanchipuram’s historic Chitragupta Temple and across Tamil homes, devotees place notebooks and pens in prayers seeking clarity and ethical wisdom. In Madurai, lakhs witness Kallazhagar’s Vaigai entry, while Tiruvannamalai hosts massive Girivalam.',
+    ritualsTa: [
+      'பூஜை அறையில் நோட்டுப் புத்தகம், பேனா மற்றும் சித்திரகுப்தர் படம் வைத்து வழிபடுதல்.',
+      'உப்பு இல்லாத பாசிப்பருப்பு சர்க்கரைப் பொங்கல் அல்லது தயிர் சாதம், எலுமிச்சை சாதம் நைவேத்தியம் செய்தல்.',
+      'பௌர்ணமி நிலவு ஒளியில் தியானம் செய்தல் மற்றும் ஏழைகளுக்கு நீர்மோர், உணவு தானம் செய்தல்.',
+    ],
+    ritualsEn: [
+      'Offer prayers to Chitragupta placing fresh notebooks and pens at the home altar.',
+      'Prepare Chitrannam (lemon rice, curd rice) or unsalted jaggery rice offerings.',
+      'Distribute cool buttermilk and meals during the warm summer Chithirai full moon.',
+    ],
+    traditionalFoodsTa: [
+      'சித்ரான்னம் (எலுமிச்சை சாதம், தேங்காய் சாதம், தயிர் சாதம்)',
+      'பாசிப்பருப்பு பாயாசம் & உப்பில்லாத சர்க்கரைப் பொங்கல்',
+    ],
+    traditionalFoodsEn: [
+      'Assorted Chitrannam varieties (lemon, coconut, tamarind & curd rice)',
+      'Jaggery moong dal payasam and cooling mango salads',
+    ],
+    dosTa: [
+      'அறிவு மற்றும் கணக்குப் பணிகளில் நேர்மை வளர இறைவனைப் பிரார்த்தியுங்கள்.',
+    ],
+    dosEn: [
+      'Reflect on integrity, gratitude, and charitable sharing under the full moon.',
+    ],
+    dontsTa: [
+      'சித்திரகுப்தர் வழிபாட்டு நாளில் பிறர் மனதைப் புண்படுத்தும் செயல்களைத் தவிர்க்கவும்.',
+    ],
+    dontsEn: [
+      'Avoid dishonesty or harshness in words and financial dealings.',
+    ],
+    faqs: [
+      {
+        questionTa: 'சித்ரா பௌர்ணமியன்று ஏன் சித்திரகுப்தரை வணங்குகிறோம்?',
+        answerTa: 'கர்ம வினைகளின் கணக்காளரான சித்திரகுப்தரை வணங்கித் தர்ம சிந்தனையோடு வாழ உறுதி ஏற்பதால் பாவ சுமைகள் குறைந்து நல்லறிவு பெருகும் என்பது நம்பிக்கை.',
+        questionEn: 'Why is Chitragupta worshipped on Chitra Pournami?',
+        answerEn: 'Worshipping Chitragupta symbolizes accountability for one’s actions, inspiring mindful ethics, charity, and clarity in life.',
+      },
+    ],
+  },
+
+  'vaikasi-visakam': {
+    slug: 'vaikasi-visakam',
+    nameTa: 'வைகாசி விசாகம் (Vaikasi Visakam)',
+    nameEn: 'Vaikasi Visakam (Advent of Lord Murugan)',
+    subtitleTa: 'முருகப்பெருமான் அவதாரத் திருநாள், பால் குடம் & நீர்மோர் பந்தல் தர்மம்',
+    subtitleEn: 'Sacred Birth Star of Lord Murugan, Paal Kudam & Summer Charity',
+    tamilMonthSeasonTa: 'வைகாசி மாதம் விசாக நட்சத்திரம் & பௌர்ணமி',
+    tamilMonthSeasonEn: 'Vaikasi Month Visakam Nakshatra & Full Moon',
+    dates: {
+      year2026: { gregorian: '30 மே 2026 (சனி)', tamil: 'வைகாசி 16, பராபவ ஆண்டு', day: 'வைகாசி விசாகம்' },
+      year2027: { gregorian: '20 மே 2027 (வியாழன்)', tamil: 'வைகாசி 6, பிலவங்க ஆண்டு', day: 'வைகாசி விசாகம்' },
+    },
+    significanceTa:
+      'வைகாசி மாதத்தில் விசாக நட்சத்திரமும் பௌர்ணமியும் இணையும் நன்னாள் முருகப்பெருமான் அவதரித்த "வைகாசி விசாகம்" ஆகும். திருச்செந்தூர் செந்திலாண்டவர் ஆலயத்தில் இது மிக முக்கியத் திருவிழாவாகக் கொண்டாடப்படுகிறது. மேலும் சைவ சித்தாந்தத்தின் திருவள்ளுவர் மற்றும் நம்மாழ்வார் அவதார தினமாகவும், பௌத்தர்களின் புத்த பூர்ணிமாவாகவும் இந்நாள் சிறப்பிக்கப்படுகிறது.',
+    significanceEn:
+      'Vaikasi Visakam celebrates the celestial advent of Lord Murugan (Subramanya) on the Full Moon coinciding with Visakam star in Vaikasi. It is one of the grandest annual festivals at Thiruchendur Murugan Temple and also honors the birth star of Vaishnava saint Nammazhwar.',
+    celebrationTamilNaduTa:
+      'திருச்செந்தூர், பழனி, திருத்தணி, சுவாமிமலை, மருதமலை உள்ளிட்ட முருகன் கோயில்களில் பக்தர்கள் பால்குடம் மற்றும் காவடி எடுத்து நேர்த்திக்கடன் செலுத்துவர். கோடை வெயில் காலம் என்பதால் தெருக்கள்தோறும் நீர்மோர், பானகம் மற்றும் விசிறி தானம் செய்வது மிகச் சிறந்த புண்ணியமாகக் கருதப்படுகிறது.',
+    celebrationTamilNaduEn:
+      'Across Thiruchendur, Palani, and Maruthamalai, devotees carry Paal Kudam (milk pots) and Kavadis. Given the peak summer warmth of May, communities set up free hydration stalls serving spiced buttermilk, mango, and Paanakam.',
+    ritualsTa: [
+      'அதிகாலையில் நீராடி முருகப்பெருமானுக்குப் பால் அபிஷேகம் மற்றும் சந்தனக் காப்பு வழிபாடு செய்தல்.',
+      'கந்தர் அலங்காரம், கந்தர் அனுபூதி மற்றும் திருப்புகழ் பாராயணம் செய்தல்.',
+      'வெயிலால் வாடும் மக்களுக்கு நீர்மோர், தர்பூசணி, குடிநீர் மற்றும் அன்னதானம் வழங்குதல்.',
+    ],
+    ritualsEn: [
+      'Offer fresh cow milk Abhishekam and sandal paste prayers to Lord Murugan.',
+      'Chant Kandar Anubhuti, Kandar Alankaram, and Thiruppugazh hymns.',
+      'Distribute cool Neer-Mor, seasonal fruits, and drinking water to passersby.',
+    ],
+    traditionalFoodsTa: [
+      'பஞ்சாமிர்தம், பால் பாயாசம் மற்றும் மாம்பழ நைவேத்தியம்',
+      'சீரக நீர்மோர் & ஏலக்காய் பானகம்',
+    ],
+    traditionalFoodsEn: [
+      'Panchamirtham, milk payasam, and ripe mango offerings',
+      'Cooling spiced buttermilk and ginger-cardamom Paanakam',
+    ],
+    dosTa: [
+      'கோடை வெப்பம் தணியப் பறவைகளுக்கும் மனிதர்களுக்கும் குடிநீர் மற்றும் நீர்மோர் வழங்குங்கள்.',
+    ],
+    dosEn: [
+      'Provide water bowls for birds and cool hydration charity for travelers.',
+    ],
+    dontsTa: [
+      'விரத தினத்தில் அசைவ உணவு மற்றும் கடுஞ்சொற்களைத் தவிர்க்கவும்.',
+    ],
+    dontsEn: [
+      'Refrain from non-vegetarian food and harsh speech on this pious day.',
+    ],
+    faqs: [
+      {
+        questionTa: 'வைகாசி விசாகத்தில் நீர்மோர் தானம் ஏன் சிறப்பிக்கப்படுகிறது?',
+        answerTa: 'வைகாசி அக்னி நட்சத்திர வெயில் காலமாக இருப்பதால் தாகம் தணிக்கும் நீர்மோர், பானகம் மற்றும் விசிறி தானம் செய்வது உயிர்களுக்கு உடனடி ஆறுதல் தரும் உயர்ந்த தர்மமாகப் போற்றப்படுகிறது.',
+        questionEn: 'Why is distributing Neer-Mor (buttermilk) emphasized on Vaikasi Visakam?',
+        answerEn: 'Falling during peak Tamil Nadu summer, quenching thirst through Neer-Mor and clean water is cherished as one of the highest forms of practical compassion.',
+      },
+    ],
+  },
+
+  'kanda-sashti': {
+    slug: 'kanda-sashti',
+    nameTa: 'கந்த சஷ்டி & சூரசம்ஹாரம் (Kanda Sashti)',
+    nameEn: 'Kanda Sashti & Soorasamharam (Victory of Lord Murugan)',
+    subtitleTa: 'ஆறு நாள் கந்த சஷ்டி விரதம், திருச்செந்தூர் சூரசம்ஹாரம் & திருக்கல்யாணம்',
+    subtitleEn: 'Six-Day Fasting Festival, Thiruchendur Soorasamharam & Divine Victory',
+    tamilMonthSeasonTa: 'ஐப்பசி மாதம் வளர்பிறை பிரதமை முதல் சஷ்டி வரை',
+    tamilMonthSeasonEn: 'Aippasi Month Shukla Paksha (6 Days ending in Sashti)',
+    dates: {
+      year2026: { gregorian: '15 நவம்பர் 2026 (ஞாயிறு)', tamil: 'ஐப்பசி 29, பராபவ ஆண்டு', day: 'சூரசம்ஹாரம்' },
+      year2027: { gregorian: '04 நவம்பர் 2027 (வியாழன்)', tamil: 'ஐப்பசி 18, பிலவங்க ஆண்டு', day: 'சூரசம்ஹாரம்' },
+    },
+    significanceTa:
+      'தீபாவளி அமாவாசைக்கு மறுநாளான ஐப்பசி வளர்பிறை பிரதமை முதல் சஷ்டி வரை ஆறு நாட்கள் அனுஷ்டிக்கப்படும் மிகப் புனிதமான விரதமே "கந்த சஷ்டி விரதம்" ஆகும். ஆறாவது நாளான சஷ்டி அன்று முருகப்பெருமான் திருச்செந்தூர் கடற்கரையில் சூரபத்மனை வதம் செய்து மயிலாகவும் சேவலாகவும் ஆட்கொண்ட "சூரசம்ஹாரம்" நிகழ்வு நடைபெறுகிறது. "சஷ்டியில் இருந்தால் அகப்பையில் வரும்" என்பது பழமொழி.',
+    significanceEn:
+      'Kanda Sashti is a six-day spiritual festival observed in Aippasi starting the day after Deepavali Amavasai. It culminates on the sixth day in Soorasamharam—most famously enacted on the shores of Thiruchendur—celebrating Lord Murugan overcoming ego and darkness with the Vel of Wisdom.',
+    celebrationTamilNaduTa:
+      'பக்தர்கள் ஆறு நாட்களும் கோயில்களில் தங்கி மிளகு & நீர் மட்டும் அருந்தியோ அல்லது ஒருவேளை உணவருந்தியோ கந்த சஷ்டி விரதம் இருப்பர். ஆறாம் நாள் மாலை திருச்செந்தூர் கடற்கரையில் லட்சக்கணக்கான பக்தர்கள் முன்னிலையில் சூரசம்ஹாரம் நடைபெறும். ஏழாம் நாள் தெய்வானை திருக்கல்யாணம் நடைபெறும்.',
+    celebrationTamilNaduEn:
+      'Devotees observe six days of disciplined fasting, daily reciting Kanda Sashti Kavasam. On the 6th evening, massive crowds gather at Thiruchendur beach to witness Soorasamharam, followed the next morning by Lord Murugan and Deivanai’s celestial wedding.',
+    ritualsTa: [
+      'ஆறு நாட்களும் காலை, மாலை நீராடி கந்த சஷ்டி கவசம், சண்முக கவசம் பாராயணம் செய்தல்.',
+      'பால், பழம் அல்லது எளிய சைவ உணவுடன் ஆறு நாள் விரதம் காத்தல்.',
+      'சூரசம்ஹாரம் முடிந்த மறுநாள் காலையில் திருக்கல்யாணம் தரிசித்து விரதத்தை நிறைவு செய்தல்.',
+    ],
+    ritualsEn: [
+      'Observe clean fasting for 6 days starting Shukla Pratipada of Aippasi.',
+      'Recite Devaraya Swamigal’s Kanda Sashti Kavasam morning and evening.',
+      'Conclude the fast joyfully after the 7th-day Thirukalyanam celebrations.',
+    ],
+    traditionalFoodsTa: [
+      'நைவேத்திய பால், வாழைப்பழம், கல்கண்டு & தேங்காய்',
+      'விரத நிறைவு அன்று சர்க்கரைப் பொங்கல் & வடை பாயாசம்',
+    ],
+    traditionalFoodsEn: [
+      'Milk, bananas, rock sugar, and coconut offerings during fasting',
+      'Festive Sakkarai Pongal and vada payasam upon completing the fast',
+    ],
+    dosTa: [
+      'உடல் நலனுக்கு ஏற்ப மிதமான விரதத்தைத் தேர்ந்தெடுத்துப் பக்தியுடன் மேற்கொள்ளுங்கள்.',
+    ],
+    dosEn: [
+      'Adapt fasting intensity thoughtfully according to personal health and elders’ guidance.',
+    ],
+    dontsTa: [
+      'விரத நாட்களில் பகல் தூக்கம் மற்றும் எதிர்மறை எண்ணங்களைத் தவிர்க்கவும்.',
+    ],
+    dontsEn: [
+      'Avoid non-vegetarian food, anger, and daytime lethargy during the six days.',
+    ],
+    faqs: [
+      {
+        questionTa: 'சூரசம்ஹாரத்தில் சூரபத்மன் அழிக்கப்படாமல் மயிலாகவும் சேவலாகவும் மாற்றப்பட்டது ஏன்?',
+        answerTa: 'இறைவன் யாரையும் அழிப்பதில்லை; அகங்காரத்தை மட்டுமே நீக்கி உயிர்களைத் தன் திருவடியில் சேர்த்துக் கொள்கிறார் என்ற கருணைத் தத்துவத்தை இது உணர்த்துகிறது.',
+        questionEn: 'Why did Lord Murugan transform Soorapadman into a peacock and rooster?',
+        answerEn: 'It symbolizes divine grace: rather than destroying the soul, wisdom transforms ego into a humble vehicle (Mayil) and herald of dawn (Seval) serving higher dharma.',
+      },
+    ],
+  },
+
+  'masi-magam': {
+    slug: 'masi-magam',
+    nameTa: 'மாசி மகம் (Masi Magam)',
+    nameEn: 'Masi Magam (Sacred Sea & River Theerthavari Festival)',
+    subtitleTa: 'மாசி மாத மகம் நட்சத்திரம், கடல் & புண்ணிய நதி தீர்த்தவாரி திருநாள்',
+    subtitleEn: 'Holy Ocean & River Dip, Kumbakonam Mahamaham Tradition & Ancestral Blessings',
+    tamilMonthSeasonTa: 'மாசி மாதம் மகம் நட்சத்திரம் & பௌர்ணமி',
+    tamilMonthSeasonEn: 'Masi Month Magam Nakshatra & Full Moon',
+    dates: {
+      year2026: { gregorian: '02 மார்ச் 2026 (திங்கள்)', tamil: 'மாசி 18, விசுவாவசு ஆண்டு', day: 'மாசி மகம்' },
+      year2027: { gregorian: '21 பிப்ரவரி 2027 (ஞாயிறு)', tamil: 'மாசி 9, பராபவ ஆண்டு', day: 'மாசி மகம்' },
+    },
+    significanceTa:
+      'மாசி மாதத்தில் மகம் நட்சத்திரமும் பௌர்ணமியும் கூடும் புண்ணிய நாளே "மாசி மகம்" ஆகும். இந்நாளில் கோயில்களின் உற்சவ மூர்த்திகள் கடற்கரைகள், காவிரி உள்ளிட்ட புண்ணிய நதிகள் மற்றும் திருக்குளங்களுக்கு எழுந்தருளி "தீர்த்தவாரி" கண்டருள்வார்கள். கும்பகோணம் மகாமகம் குளத்தில் 12 ஆண்டுகளுக்கு ஒருமுறை நடைபெறும் மகாமகப் பெருவிழா இதே நாளில்தான் நிகழ்கிறது.',
+    significanceEn:
+      'Masi Magam occurs when the Full Moon aligns with Magam star in the Tamil month of Masi. Temple deities are carried in grand processions to seashores and sacred rivers for ceremonial holy dips (Theerthavari). Every 12 years, this day marks the famous Mahamaham festival in Kumbakonam.',
+    celebrationTamilNaduTa:
+      'மாமல்லபுரம், மெரினா, திருச்செந்தூர், இராமேஸ்வரம், நாகப்பட்டினம் கடற்கரைகளிலும் கும்பகோணம் மகாமகக் குளத்திலும் அதிகாலை முதலே பக்தர்கள் புனித நீராடி இறைவனை தரிசிப்பார்கள். முன்னோர்களுக்குப் பித்ரு தர்ப்பணம் செய்யவும், புதிய ஆன்மிகப் பயிற்சிகள் தொடங்கவும் இந்நாள் மிகவும் உகந்தது.',
+    celebrationTamilNaduEn:
+      'Devotees gather at coastal shrines (Mahabalipuram, Thiruchendur, Rameshwaram, Nagapattinam) and Kumbakonam’s sacred Mahamaham tank for dawn holy baths alongside temple festival deities.',
+    ritualsTa: [
+      'அதிகாலையில் கடல், ஆறு அல்லது புனிதத் தீர்த்தங்களில் நீராடுதல் (இயலாதவர்கள் வீட்டு நீரில் காவிரி/கங்கை மந்திரம் சொல்லி நீராடலாம்).',
+      'சுவாமி தீர்த்தவாரி தரிசனம் கண்டு, முன்னோர்களுக்கு எள்ளுத் தர்ப்பணம் அளித்தல்.',
+      'திருவிளக்கேற்றி குலதெய்வம் மற்றும் சிவ-விஷ்ணு ஆலய தரிசனம் செய்தல்.',
+    ],
+    ritualsEn: [
+      'Take an early morning ritual bath in sacred rivers, coastal waters, or mindful home bath.',
+      'Attend local temple Theerthavari processions and offer prayers of gratitude for ancestors.',
+      'Light earthen lamps at dusk and support community food charity.',
+    ],
+    traditionalFoodsTa: [
+      'வெண்பொங்கல், புளியோதரை & தயிர் சாதம் (தீர்த்தவாரி பிரசாதம்)',
+      'அப்பம், சுண்டல் & பாயாசம்',
+    ],
+    traditionalFoodsEn: [
+      'Temple-style tamarind rice, curd rice, and Ven Pongal',
+      'Sweet Appam, spiced chickpea Sundal, and Payasam',
+    ],
+    dosTa: [
+      'நீர்நிலைகளைத் தூய்மையாக வைத்திருக்க உதவுங்கள்; பிளாஸ்டிக் குப்பைகளைக் கடல்/நதிகளில் போடாதீர்கள்.',
+    ],
+    dosEn: [
+      'Keep rivers, temple tanks, and seashores clean and plastic-free during Theerthavari.',
+    ],
+    dontsTa: [
+      'தீர்த்தவாரி கூட்டத்தில் நீராடும்போது பாதுகாப்பு வழிமுறைகளை மீறாதீர்கள்.',
+    ],
+    dontsEn: [
+      'Follow coastal and riverbank safety guidelines carefully during large gatherings.',
+    ],
+    faqs: [
+      {
+        questionTa: 'கும்பகோணம் மகாமகத்திற்கும் மாசி மகத்திற்கும் என்ன தொடர்பு?',
+        answerTa: 'மாசி மகம் ஒவ்வொரு ஆண்டும் கொண்டாடப்படுகிறது. குரு பகவான் சிம்ம ராசியில் சஞ்சரிக்கும் 12 ஆண்டுகளுக்கு ஒருமுறை வரும் மாசி மகம் "மகாமகம்" என்று கோலாகலமாகக் கொண்டாடப்படுகிறது.',
+        questionEn: 'How is Mahamaham related to Masi Magam?',
+        answerEn: 'Masi Magam is celebrated annually; once every 12 years when planet Jupiter (Guru) transits Leo (Simma Rasi) during Masi Magam, it becomes the grand Mahamaham festival at Kumbakonam.',
       },
     ],
   },

@@ -65,7 +65,7 @@ export default async function LearnIndexPage({
             <div className="space-y-3">
               <div className="flex items-center justify-between">
                 <span className="w-8 h-8 rounded-xl bg-[#8B1515]/10 text-[#8B1515] font-black text-sm flex items-center justify-center">
-                  0{idx + 1}
+                  {String(idx + 1).padStart(2, '0')}
                 </span>
                 <span className="flex items-center space-x-1 text-xs font-bold text-[#5C5256]">
                   <Clock className="w-3.5 h-3.5 text-[#D4AF37]" />

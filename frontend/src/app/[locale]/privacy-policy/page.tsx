@@ -60,8 +60,8 @@ export default async function PrivacyPolicyPage({
         </p>
         <p>
           {isEn
-            ? 'If you have additional questions or require more information about our Privacy Policy, please contact our Data Controller at [YOUR EMAIL].'
-            : 'தனியுரிமைக் கொள்கை தொடர்பாக கூடுதல் விளக்கங்கள் தேவைப்படின், எங்களை [YOUR EMAIL] என்ற மின்னஞ்சல் வாயிலாகத் தொடர்பு கொள்ளலாம்.'}
+            ? 'If you have additional questions or require more information about our Privacy Policy, please contact our Data Controller at arangaapradeep@gmail.com.'
+            : 'தனியுரிமைக் கொள்கை தொடர்பாக கூடுதல் விளக்கங்கள் தேவைப்படின், எங்களை arangaapradeep@gmail.com என்ற மின்னஞ்சல் வாயிலாகத் தொடர்பு கொள்ளலாம்.'}
         </p>
       </section>
 
@@ -195,8 +195,8 @@ export default async function PrivacyPolicyPage({
         </h2>
         <p>
           {isEn
-            ? 'Depending on your region, you have rights regarding your personal information, including the right to request access to the data we hold about you, request rectification of inaccurate data, or request permanent deletion of your contact form messages. To exercise these rights, please email us directly at [YOUR EMAIL].'
-            : 'பயனாளர்களுக்கு தங்கள் தனிநபர் தரவுகளைப் பார்வையிடவும், திருத்தக் கோரவும், அல்லது நிரந்தரமாக அழிக்கக் கோரவும் முழு உரிமை உண்டு. இத்தகைய கோரிக்கைகளுக்கு எங்களை [YOUR EMAIL] வாயிலாகத் தொடர்பு கொள்ளலாம்.'}
+            ? 'Depending on your region, you have rights regarding your personal information, including the right to request access to the data we hold about you, request rectification of inaccurate data, or request permanent deletion of your contact form messages. To exercise these rights, please email us directly at arangaapradeep@gmail.com.'
+            : 'பயனாளர்களுக்கு தங்கள் தனிநபர் தரவுகளைப் பார்வையிடவும், திருத்தக் கோரவும், அல்லது நிரந்தரமாக அழிக்கக் கோரவும் முழு உரிமை உண்டு. இத்தகைய கோரிக்கைகளுக்கு எங்களை arangaapradeep@gmail.com வாயிலாகத் தொடர்பு கொள்ளலாம்.'}
         </p>
       </section>
 
@@ -219,7 +219,7 @@ export default async function PrivacyPolicyPage({
         </span>
         <p className="text-xs sm:text-sm text-[#5C5256]">
           <strong>Namma Tamil Calendar</strong> — Editorial &amp; Legal Desk<br />
-          Email: <a href="mailto:[YOUR EMAIL]" className="text-[#8B1515] underline font-bold">[YOUR EMAIL]</a><br />
+          Email: <a href="mailto:arangaapradeep@gmail.com" className="text-[#8B1515] underline font-bold">arangaapradeep@gmail.com</a><br />
           Tamil Nadu, India.
         </p>
       </div>

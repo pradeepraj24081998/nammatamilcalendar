@@ -3,10 +3,16 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { Locale, CalendarDay } from '@/lib/types';
-import { ArrowLeftRight, Calendar, Sparkles, Clock, CheckCircle2, Search, ArrowRight, RotateCcw } from 'lucide-react';
+import { Search, ArrowRight, RotateCcw } from 'lucide-react';
 import data2026Raw from '@/data/calendar/2026.json';
 import data2027Raw from '@/data/calendar/2027.json';
 import { getTodayISTString } from '@/lib/dateUtils';
+import {
+  translateTamilMonth,
+  translateTamilYear,
+  translatePanchangamPhrase,
+  translateObservanceList,
+} from '@/lib/panchangamEngine';
 
 interface DateConverterProps {
   locale: Locale;
@@ -47,18 +53,21 @@ export const DateConverter: React.FC<DateConverterProps> = ({ locale }) => {
 
   // Sync to live client-side today date on mount (prevents SSR date drift)
   useEffect(() => {
-    const liveToday = getTodayISTString();
-    if (dayMapByDate.has(liveToday)) {
-      setSelectedEngDate(liveToday);
-      const found = dayMapByDate.get(liveToday);
-      if (found) {
-        setEngResult(found);
-        setSelectedTamilYear(found.date.slice(0, 4));
-        setSelectedTamilMonth(found.tamil_month);
-        setSelectedTamilDateNum(found.tamil_date);
-        setTamilResult(found);
+    const timer = setTimeout(() => {
+      const liveToday = getTodayISTString();
+      if (dayMapByDate.has(liveToday)) {
+        setSelectedEngDate(liveToday);
+        const found = dayMapByDate.get(liveToday);
+        if (found) {
+          setEngResult(found);
+          setSelectedTamilYear(found.date.slice(0, 4));
+          setSelectedTamilMonth(found.tamil_month);
+          setSelectedTamilDateNum(found.tamil_date);
+          setTamilResult(found);
+        }
       }
-    }
+    }, 0);
+    return () => clearTimeout(timer);
   }, []);
 
   const handleEngDateChange = (val: string) => {
@@ -168,19 +177,19 @@ export const DateConverter: React.FC<DateConverterProps> = ({ locale }) => {
                 <div className="space-y-1">
                   <span className="text-xs text-[#5C5256] font-semibold block">{isTa ? 'தமிழ் தேதி:' : 'Tamil Date:'}</span>
                   <span className="text-2xl sm:text-3xl font-black text-[#8B1515] block">
-                    {engResult.tamil_month} {engResult.tamil_date}
+                    {translateTamilMonth(engResult.tamil_month, locale)} {engResult.tamil_date}
                   </span>
                   <span className="text-xs font-bold text-[#5C5256] block">
-                    {engResult.tamil_year} {isTa ? 'ஆண்டு' : 'Year'}
+                    {translateTamilYear(engResult.tamil_year, locale)} {isTa ? 'ஆண்டு' : 'Year'}
                   </span>
                 </div>
 
                 <div className="space-y-1 text-xs sm:text-sm font-semibold text-[#1F1517]">
-                  <p><strong>{isTa ? 'திதி:' : 'Tithi:'}</strong> {engResult.panchangam?.tithi || '-'}</p>
-                  <p><strong>{isTa ? 'நட்சத்திரம்:' : 'Nakshatra:'}</strong> {engResult.panchangam?.nakshatra || '-'}</p>
+                  <p><strong>{isTa ? 'திதி:' : 'Tithi:'}</strong> {translatePanchangamPhrase(engResult.panchangam?.tithi || '-', locale)}</p>
+                  <p><strong>{isTa ? 'நட்சத்திரம்:' : 'Nakshatra:'}</strong> {translatePanchangamPhrase(engResult.panchangam?.nakshatra || '-', locale)}</p>
                   <p><strong>{isTa ? 'நல்ல நேரம்:' : 'Nalla Neram:'}</strong> {engResult.auspicious_timings?.nalla_neram_morning}</p>
                   {engResult.festival_info && (
-                    <p className="text-[#8B1515] font-black">★ {engResult.festival_info}</p>
+                    <p className="text-[#8B1515] font-black">★ {translateObservanceList(engResult.festival_info, locale)}</p>
                   )}
                 </div>
               </div>
@@ -217,8 +226,8 @@ export const DateConverter: React.FC<DateConverterProps> = ({ locale }) => {
                 onChange={(e) => setSelectedTamilYear(e.target.value)}
                 className="w-full px-3 py-2.5 rounded-xl border-2 border-[#EBDCCF] bg-[#FFFDF8] text-sm font-bold text-[#1F1517]"
               >
-                <option value="2026">2026 (பராபவ)</option>
-                <option value="2027">2027 (பிலவ)</option>
+                <option value="2026">{isTa ? '2026 (பராபவ)' : '2026 (Parabhava)'}</option>
+                <option value="2027">{isTa ? '2027 (பிலவங்க)' : '2027 (Plavanga)'}</option>
               </select>
             </div>
 
@@ -233,7 +242,7 @@ export const DateConverter: React.FC<DateConverterProps> = ({ locale }) => {
                 className="w-full px-3 py-2.5 rounded-xl border-2 border-[#EBDCCF] bg-[#FFFDF8] text-sm font-bold text-[#1F1517]"
               >
                 {TAMIL_MONTHS.map((m) => (
-                  <option key={m} value={m}>{m}</option>
+                  <option key={m} value={m}>{translateTamilMonth(m, locale)}</option>
                 ))}
               </select>
             </div>
@@ -281,7 +290,7 @@ export const DateConverter: React.FC<DateConverterProps> = ({ locale }) => {
                   {isTa ? 'ஆங்கில தேதி முடிவு' : 'Corresponding English Date'}
                 </span>
                 <span className="text-xs font-black px-2.5 py-1 rounded-full bg-[#8B1515] text-white">
-                  {tamilResult.tamil_month} {tamilResult.tamil_date}
+                  {translateTamilMonth(tamilResult.tamil_month, locale)} {tamilResult.tamil_date}
                 </span>
               </div>
 
@@ -292,13 +301,13 @@ export const DateConverter: React.FC<DateConverterProps> = ({ locale }) => {
                     {tamilResult.date}
                   </span>
                   <span className="text-xs font-bold text-[#5C5256] block">
-                    {tamilResult.tamil_year} {isTa ? 'ஆண்டு' : 'Year'}
+                    {translateTamilYear(tamilResult.tamil_year, locale)} {isTa ? 'ஆண்டு' : 'Year'}
                   </span>
                 </div>
 
                 <div className="space-y-1 text-xs sm:text-sm font-semibold text-[#1F1517]">
-                  <p><strong>{isTa ? 'திதி:' : 'Tithi:'}</strong> {tamilResult.panchangam?.tithi || '-'}</p>
-                  <p><strong>{isTa ? 'நட்சத்திரம்:' : 'Nakshatra:'}</strong> {tamilResult.panchangam?.nakshatra || '-'}</p>
+                  <p><strong>{isTa ? 'திதி:' : 'Tithi:'}</strong> {translatePanchangamPhrase(tamilResult.panchangam?.tithi || '-', locale)}</p>
+                  <p><strong>{isTa ? 'நட்சத்திரம்:' : 'Nakshatra:'}</strong> {translatePanchangamPhrase(tamilResult.panchangam?.nakshatra || '-', locale)}</p>
                   <p><strong>{isTa ? 'நல்ல நேரம்:' : 'Nalla Neram:'}</strong> {tamilResult.auspicious_timings?.nalla_neram_morning}</p>
                 </div>
               </div>

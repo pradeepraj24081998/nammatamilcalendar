@@ -90,7 +90,12 @@ export const Footer: React.FC<FooterProps> = ({ locale }) => {
               </li>
               <li>
                 <Link href={`/${locale}/tools/nalla-neram-finder`} className="hover:text-[#8B1515] hover:underline font-semibold transition-colors">
-                  {isTa ? 'நல்ல நேரம் / ராகு காலம் தேடி' : 'Nalla Neram Finder Tool'}
+                  {isTa ? 'நல்ல நேரம் / கௌரி / ஹோரை தேடி' : 'City Nalla Neram & Hora Finder'}
+                </Link>
+              </li>
+              <li>
+                <Link href={`/${locale}/tools/tarabalam-chandrashtamam`} className="hover:text-[#8B1515] hover:underline font-semibold transition-colors">
+                  {isTa ? 'தாராபலம் & சந்திராஷ்டமம் கணிப்பான்' : 'Tarabalam & Chandrashtamam'}
                 </Link>
               </li>
               <li>

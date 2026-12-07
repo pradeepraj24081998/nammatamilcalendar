@@ -5,6 +5,11 @@ import { AdContainer } from '@/components/ui/AdContainer';
 import { Locale } from '@/lib/types';
 import { getDictionary } from '@/lib/i18n';
 import { TempleBellIcon, AgalVilakkuIcon, AuspiciousSunIcon } from '@/components/ui/CalendarIcons';
+import {
+  translateObservanceList,
+  translateTamilMonth,
+  translateTamilYear,
+} from '@/lib/panchangamEngine';
 import { Sparkles, Calendar, ArrowRight, Moon, Sun, Flame, Landmark, ShieldAlert, Star, BookOpen } from 'lucide-react';
 import { FESTIVALS_DATA } from '@/data/festivalsContent';
 import type { Metadata } from 'next';
@@ -284,7 +289,12 @@ export default async function FestivalsPage({
             const dayNum = dateParts[2];
             const weekdayName = dict.weekdays[dateObj.getDay() === 0 ? 6 : dateObj.getDay() - 1];
 
-            const title = fest.festival_info || fest.day_auspicious || fest.festival_addon;
+            const rawTitle = fest.festival_info || fest.day_auspicious || fest.festival_addon;
+            const title = translateObservanceList(rawTitle, locale);
+            const auspiciousLabel = translateObservanceList(fest.day_auspicious, locale);
+            const addonLabel = translateObservanceList(fest.festival_addon, locale);
+            const tMonth = translateTamilMonth(fest.tamil_month, locale);
+            const tYear = translateTamilYear(fest.tamil_year, locale);
             const isHoliday =
               fest.festival_addon?.includes('விடுமுறை') ||
               fest.festival_addon?.includes('Holiday') ||
@@ -309,14 +319,14 @@ export default async function FestivalsPage({
 
                   {/* Day Auspicious / Extra Badges */}
                   <div className="flex flex-wrap items-center gap-1.5 mt-2.5">
-                    {fest.day_auspicious && (
+                    {auspiciousLabel && (
                       <span className="text-[11px] font-bold text-[#700C0C] bg-[#FFF3E0] px-2 py-0.5 rounded-lg border border-[#FFD599]">
-                        {fest.day_auspicious}
+                        {auspiciousLabel}
                       </span>
                     )}
-                    {fest.festival_addon && (
+                    {addonLabel && (
                       <span className="text-[11px] font-bold text-[#D35400] bg-[#FFF8E7] px-2 py-0.5 rounded-lg border border-[#FFB74D]">
-                        {fest.festival_addon}
+                        {addonLabel}
                       </span>
                     )}
                     {isHoliday && (
@@ -330,7 +340,7 @@ export default async function FestivalsPage({
                 <div className="mt-4 pt-3 border-t border-[#EBDCCF]/70 flex items-center justify-between text-xs font-bold text-[#5C5256]">
                   <div>
                     <span className="text-[#8B1515] font-black mr-1">{weekdayName}</span>
-                    <span>• {fest.tamil_month} {fest.tamil_date} ({fest.tamil_year})</span>
+                    <span>• {tMonth} {fest.tamil_date} ({tYear})</span>
                   </div>
                   <ArrowRight className="w-4 h-4 text-[#D4AF37] group-hover:translate-x-1 transition-transform shrink-0" />
                 </div>

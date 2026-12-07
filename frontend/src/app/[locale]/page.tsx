@@ -10,6 +10,11 @@ import { Locale } from '@/lib/types';
 import { getDictionary } from '@/lib/i18n';
 import { Sparkles, ArrowRight, Calendar, Heart, Compass, BookOpen, Wrench, HelpCircle, ArrowLeftRight, Clock } from 'lucide-react';
 import { getTodayISTString } from '@/lib/dateUtils';
+import {
+  translateObservanceList,
+  translateTamilMonth,
+  translatePanchangamPhrase,
+} from '@/lib/panchangamEngine';
 import { GUIDES_DATA } from '@/data/guidesContent';
 import { QuickMonthGrid } from '@/components/calendar/QuickMonthGrid';
 import type { Metadata } from 'next';
@@ -174,13 +179,13 @@ export default async function HomePage({
       </section>
 
       {/* 4. Interactive Utilities Ribbon */}
-      <section aria-label="Helpful Tools" className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+      <section aria-label="Helpful Tools" className="grid grid-cols-1 sm:grid-cols-3 gap-3">
         <Link
           href={`/${locale}/tools/date-converter`}
           className="p-4 rounded-2xl bg-white border-2 border-[#EBDCCF] hover:border-[#8B1515] hover:shadow-md transition-all flex items-center justify-between group"
         >
           <div className="flex items-center space-x-3">
-            <div className="w-10 h-10 rounded-xl bg-[#8B1515]/10 flex items-center justify-center text-[#8B1515]">
+            <div className="w-10 h-10 rounded-xl bg-[#8B1515]/10 flex items-center justify-center text-[#8B1515] shrink-0">
               <ArrowLeftRight className="w-5 h-5" />
             </div>
             <div>
@@ -192,7 +197,7 @@ export default async function HomePage({
               </span>
             </div>
           </div>
-          <ArrowRight className="w-4 h-4 text-[#D4AF37] group-hover:translate-x-1 transition-transform" />
+          <ArrowRight className="w-4 h-4 text-[#D4AF37] group-hover:translate-x-1 transition-transform shrink-0" />
         </Link>
 
         <Link
@@ -200,19 +205,39 @@ export default async function HomePage({
           className="p-4 rounded-2xl bg-white border-2 border-[#EBDCCF] hover:border-[#8B1515] hover:shadow-md transition-all flex items-center justify-between group"
         >
           <div className="flex items-center space-x-3">
-            <div className="w-10 h-10 rounded-xl bg-amber-500/10 flex items-center justify-center text-amber-700">
+            <div className="w-10 h-10 rounded-xl bg-amber-500/10 flex items-center justify-center text-amber-700 shrink-0">
               <Clock className="w-5 h-5" />
             </div>
             <div>
               <span className="text-xs sm:text-sm font-black text-[#8B1515] group-hover:text-[#C93B2B] block">
-                {isTa ? 'நல்ல நேரம் & ராகு காலம் தேடி' : 'Nalla Neram & Rahu Kalam Finder'}
+                {isTa ? 'நகர வாரியான நல்ல நேரம் & ஹோரை' : 'City Nalla Neram & Gowri Finder'}
               </span>
               <span className="text-[11px] text-[#5C5256]">
-                {isTa ? 'எந்தவொரு நாளின் சுப நேரங்களையும் காண்க' : 'Check auspicious intervals for any chosen date'}
+                {isTa ? 'சென்னை, மதுரை, சிங்கப்பூர், மலேசியா நேரம்' : 'Chennai, Madurai, SG, MY sunrise-adjusted timings'}
               </span>
             </div>
           </div>
-          <ArrowRight className="w-4 h-4 text-[#D4AF37] group-hover:translate-x-1 transition-transform" />
+          <ArrowRight className="w-4 h-4 text-[#D4AF37] group-hover:translate-x-1 transition-transform shrink-0" />
+        </Link>
+
+        <Link
+          href={`/${locale}/tools/tarabalam-chandrashtamam`}
+          className="p-4 rounded-2xl bg-white border-2 border-[#EBDCCF] hover:border-[#8B1515] hover:shadow-md transition-all flex items-center justify-between group"
+        >
+          <div className="flex items-center space-x-3">
+            <div className="w-10 h-10 rounded-xl bg-emerald-500/10 flex items-center justify-center text-emerald-700 shrink-0">
+              <Sparkles className="w-5 h-5" />
+            </div>
+            <div>
+              <span className="text-xs sm:text-sm font-black text-[#8B1515] group-hover:text-[#C93B2B] block">
+                {isTa ? 'நட்சத்திர தாராபலம் & சந்திராஷ்டமம்' : 'Tarabalam & Chandrashtamam Check'}
+              </span>
+              <span className="text-[11px] text-[#5C5256]">
+                {isTa ? 'உங்கள் ஜென்ம நட்சத்திரத்திற்கு இன்று உகந்ததா?' : 'Check personal star compatibility for any date'}
+              </span>
+            </div>
+          </div>
+          <ArrowRight className="w-4 h-4 text-[#D4AF37] group-hover:translate-x-1 transition-transform shrink-0" />
         </Link>
       </section>
 
@@ -258,23 +283,27 @@ export default async function HomePage({
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-            {upcomingFestivals.slice(0, 6).map((fest) => (
-              <Link
-                key={fest.date}
-                href={`/${locale}/calendar/${fest.date}`}
-                className="p-3.5 rounded-2xl bg-[#FFFDF8] border border-[#EBDCCF] hover:border-[#8B1515] hover:shadow-md transition-all flex justify-between items-center group"
-              >
-                <div>
-                  <span className="text-xs font-extrabold text-[#8B1515] block group-hover:text-[#C93B2B]">
-                    {fest.festival_info || fest.day_auspicious}
-                  </span>
-                  <span className="text-[11px] text-[#5C5256] font-semibold">
-                    {fest.date} ({fest.tamil_month} {fest.tamil_date})
-                  </span>
-                </div>
-                <ArrowRight className="w-4 h-4 text-[#D4AF37] group-hover:translate-x-1 transition-transform" />
-              </Link>
-            ))}
+            {upcomingFestivals.slice(0, 6).map((fest) => {
+              const festLabel = translateObservanceList(fest.festival_info || fest.day_auspicious, locale);
+              const tMonth = translateTamilMonth(fest.tamil_month, locale);
+              return (
+                <Link
+                  key={fest.date}
+                  href={`/${locale}/calendar/${fest.date}`}
+                  className="p-3.5 rounded-2xl bg-[#FFFDF8] border border-[#EBDCCF] hover:border-[#8B1515] hover:shadow-md transition-all flex justify-between items-center group"
+                >
+                  <div>
+                    <span className="text-xs font-extrabold text-[#8B1515] block group-hover:text-[#C93B2B]">
+                      {festLabel}
+                    </span>
+                    <span className="text-[11px] text-[#5C5256] font-semibold">
+                      {fest.date} ({tMonth} {fest.tamil_date})
+                    </span>
+                  </div>
+                  <ArrowRight className="w-4 h-4 text-[#D4AF37] group-hover:translate-x-1 transition-transform" />
+                </Link>
+              );
+            })}
           </div>
         </section>
       )}
@@ -323,8 +352,24 @@ export default async function HomePage({
       {/* 8. Quick Monthly Navigation Grid (Supports 2026 & 2027) */}
       <QuickMonthGrid initialYear={currentYear} locale={locale} />
 
-      {/* 9. Real Homepage FAQ Block */}
-      <section aria-labelledby="home-faq-heading" className="bg-white border-2 border-[#EBDCCF] p-6 sm:p-8 rounded-3xl shadow-sm space-y-4">
+      {/* 9. Authoritative Editorial Panchangam Reference & FAQ */}
+      <section aria-labelledby="home-editorial-heading" className="bg-white border-2 border-[#EBDCCF] p-6 sm:p-8 rounded-3xl shadow-sm space-y-5">
+        <div className="space-y-2 border-b border-[#EBDCCF] pb-4">
+          <div className="flex items-center space-x-2 text-[#8B1515]">
+            <BookOpen className="w-5 h-5 text-[#8B1515]" />
+            <h2 id="home-editorial-heading" className="text-base sm:text-lg font-black">
+              {isTa
+                ? 'நம்ம தமிழ் காலண்டர் — பாரம்பரிய வாக்கிய பஞ்சாங்கத்தின் சிறப்பம்சங்கள்'
+                : 'Why Namma Tamil Calendar Is Built Differently'}
+            </h2>
+          </div>
+          <p className="text-xs sm:text-sm text-[#5C5256] leading-relaxed">
+            {isTa
+              ? `வெறும் தேதிகளை மட்டும் காட்டாமல், ஒவ்வொரு நாளின் திதி (${translatePanchangamPhrase(dayData.panchangam?.tithi || '', 'ta')}), நட்சத்திரம் (${translatePanchangamPhrase(dayData.panchangam?.nakshatra || '', 'ta')}), நவகிரக ஹோரை அட்டவணை, கௌரி பஞ்சாங்கம், பயண சூலம் & பரிகாரம் மற்றும் 12 ராசிகளுக்கான நடைமுறை வழிகாட்டல்களை ஒரே இடத்தில் வழங்குகிறோம். சென்னை மட்டுமின்றி மதுரை, கோயம்புத்தூர், சிங்கப்பூர், மலேசியா மற்றும் இலங்கைத் தமிழர்களும் உள்ளூர் சூரிய உதயத்திற்கு ஏற்ப நேரங்களைக் கணக்கிட்டுக் கொள்ளலாம்.`
+              : `Rather than showing bare calendar cells, Namma Tamil Calendar pairs verified 2026–2027 Vakya Panchangam records with a full 12-hour Planetary Hora schedule, actionable 12-Rasi daily interpretations, city-adjusted Nalla Neram & Rahu Kalam timings (Chennai, Madurai, Coimbatore, Jaffna, Singapore, Kuala Lumpur), and an instant Janma Nakshatra Tarabalam compatibility checker.`}
+          </p>
+        </div>
+
         <div className="flex items-center space-x-2 text-[#8B1515]">
           <HelpCircle className="w-5 h-5 text-[#8B1515]" />
           <h2 id="home-faq-heading" className="text-base sm:text-lg font-black">
@@ -339,7 +384,7 @@ export default async function HomePage({
             <p className="text-[#5C5256] leading-relaxed">
               {isTa
                 ? 'அன்றைய கிழமையின் அதிபதியான கிரகத்தின் சுப ஹோரைகள் மற்றும் சூரிய உதய நேரத்தைக் கொண்டு வாக்கிய பஞ்சாங்க விதிகளின்படி நல்ல நேரம் கணக்கிடப்படுகிறது.'
-                : 'Calculated using traditional Vakya planetary Hora tables aligned with the daily sunrise of Chennai / IST timezone.'}
+                : 'Calculated using traditional Vakya planetary Hora tables and Gowri Panchangam segments aligned with sunrise in the IST timezone.'}
             </p>
           </div>
 
@@ -351,6 +396,28 @@ export default async function HomePage({
               {isTa
                 ? 'உங்கள் ராசிக்கு 8-ஆம் இடத்தில் சந்திரன் சஞ்சரிக்கும் இரண்டேகால் நாட்கள் சந்திராஷ்டமம் ஆகும்; இந்நாளில் புதிய காரியங்களைத் தவிர்த்து அமைதி காப்பது நன்று.'
                 : 'Chandrashtamam occurs when the Moon transits the 8th house from your natal Moon sign (~2.25 days), during which quiet contemplation is advised.'}
+            </p>
+          </div>
+
+          <div className="p-4 rounded-2xl bg-[#FFFDF8] border border-[#EBDCCF] space-y-1.5">
+            <span className="font-bold text-[#8B1515] block">
+              {isTa ? '3. மேல் நோக்கு, கீழ் நோக்கு, சம நோக்கு நாட்கள் என்றால் என்ன?' : '3. What do Mel Nokku, Keezh Nokku, and Sama Nokku days mean?'}
+            </span>
+            <p className="text-[#5C5256] leading-relaxed">
+              {isTa
+                ? 'அன்றைய நட்சத்திரத்தின் அடிப்படையில் அமையும் நாள் வகைகள்: மேல் நோக்கு நாள் கட்டிடம் மற்றும் மரம் நடுவதற்கும், கீழ் நோக்கு நாள் கிணறு/அடித்தளம் அமைப்பதற்கும், சம நோக்கு நாள் பயணம் மற்றும் அன்றாடப் பணிகளுக்கும் உகந்தது.'
+                : 'Based on the prevailing Nakshatra, Mel Nokku favors upward construction and tall plantings, Keezh Nokku favors foundation digging and borewells, and Sama Nokku favors travel and routine tasks.'}
+            </p>
+          </div>
+
+          <div className="p-4 rounded-2xl bg-[#FFFDF8] border border-[#EBDCCF] space-y-1.5">
+            <span className="font-bold text-[#8B1515] block">
+              {isTa ? '4. வெளிநாட்டில் வாழும் தமிழர்கள் ராகு காலத்தை எவ்வாறு பார்ப்பது?' : '4. How should overseas Tamils check Rahu Kalam and Nalla Neram?'}
+            </span>
+            <p className="text-[#5C5256] leading-relaxed">
+              {isTa
+                ? 'இராகு காலம் மற்றும் நல்ல நேரம் சூரிய உதயத்தைப் பொறுத்து மாறுபடும். எங்கள் "நகர வாரியான நல்ல நேரம்" கருவியைப் பயன்படுத்தி சிங்கப்பூர், மலேசியா, துபாய் அல்லது உங்கள் நகர நேரத்தைக் காணலாம்.'
+                : 'Rahu Kalam and Gowri intervals shift with local sunrise. Use our City Nalla Neram Finder tool to view sunrise-adjusted windows for Singapore, Malaysia, Dubai, Sri Lanka, and Tamil Nadu cities.'}
             </p>
           </div>
         </div>

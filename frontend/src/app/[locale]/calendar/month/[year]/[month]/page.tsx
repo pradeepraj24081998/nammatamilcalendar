@@ -5,6 +5,7 @@ import { MonthGrid } from '@/components/calendar/MonthGrid';
 import { AdContainer } from '@/components/ui/AdContainer';
 import { Locale } from '@/lib/types';
 import { getDictionary } from '@/lib/i18n';
+import { translateTamilMonth, translateTamilYear } from '@/lib/panchangamEngine';
 import { TempleBellIcon, AgalVilakkuIcon } from '@/components/ui/CalendarIcons';
 import { Sparkles, Calendar, Heart, Moon, Flame, Sun, HelpCircle, ArrowRight, Printer } from 'lucide-react';
 import type { Metadata } from 'next';
@@ -174,8 +175,13 @@ export default async function MonthPage({
   const pournamiDays = days.filter((d) => (d.day_auspicious && d.day_auspicious.includes('பௌர்ணமி')) || (d.festival_info && d.festival_info.includes('பௌர்ணமி')));
   const pradoshamDays = days.filter((d) => (d.day_auspicious && d.day_auspicious.includes('பிரதோஷம்')) || (d.festival_info && d.festival_info.includes('பிரதோஷம்')));
 
-  const distinctTamilMonths = Array.from(new Set(days.map((d) => d.tamil_month).filter(Boolean)));
-  const tamilYearName = days[0]?.tamil_year || (yearNum === 2026 ? 'பராபவ' : 'பிலவ');
+  const distinctTamilMonths = Array.from(
+    new Set(days.map((d) => translateTamilMonth(d.tamil_month, locale)).filter(Boolean))
+  );
+  const tamilYearName = translateTamilYear(
+    days[0]?.tamil_year || (yearNum === 2026 ? 'பராபவ' : 'பிலவங்க'),
+    locale
+  );
 
   const faqSchemaJSONLD = {
     '@context': 'https://schema.org',
@@ -331,7 +337,7 @@ export default async function MonthPage({
                   href={`/${locale}/calendar/${m.date}`}
                   className="px-3 py-1 rounded-xl bg-white border border-[#EBDCCF] text-xs font-black text-[#8B1515] hover:bg-[#8B1515] hover:text-white transition-all shadow-2xs"
                 >
-                  {m.date} ({m.tamil_month} {m.tamil_date})
+                  {m.date} ({translateTamilMonth(m.tamil_month, locale)} {m.tamil_date})
                 </Link>
               ))}
             </div>

@@ -8,6 +8,13 @@ import { CalendarDay, Locale } from '@/lib/types';
 import { getDictionary } from '@/lib/i18n';
 import { AgalVilakkuIcon } from '../ui/CalendarIcons';
 import { getTodayISTString } from '@/lib/dateUtils';
+import {
+  translateTamilMonth,
+  translateTamilYear,
+  translatePanchangamPhrase,
+  translateYogam,
+  translateObservanceList,
+} from '@/lib/panchangamEngine';
 
 interface MonthGridProps {
   year: number;
@@ -89,7 +96,7 @@ export const MonthGrid: React.FC<MonthGridProps> = ({ year, month, days, locale 
               aria-label="Previous Month"
             >
               <ChevronLeft className="w-4 h-4" />
-              <span className="hidden sm:inline">{dict.prevDay.replace('நாள்', 'மாதம்')}</span>
+              <span className="hidden sm:inline">{isTa ? 'முந்தைய மாதம்' : 'Previous Month'}</span>
             </button>
 
             <div className="flex items-center space-x-2">
@@ -104,7 +111,7 @@ export const MonthGrid: React.FC<MonthGridProps> = ({ year, month, days, locale 
               className="flex items-center space-x-1 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-white/15 hover:bg-[#FFD700] hover:text-[#780F0F] transition-all cursor-pointer"
               aria-label="Next Month"
             >
-              <span className="hidden sm:inline">{dict.nextDay.replace('நாள்', 'மாதம்')}</span>
+              <span className="hidden sm:inline">{isTa ? 'அடுத்த மாதம்' : 'Next Month'}</span>
               <ChevronRight className="w-4 h-4" />
             </button>
           </div>
@@ -190,9 +197,9 @@ export const MonthGrid: React.FC<MonthGridProps> = ({ year, month, days, locale 
                     <>
                       <span className="hidden sm:inline-flex items-center space-x-0.5 text-[9px] font-black text-[#78350F] bg-[#FEF3C7] px-1 py-0.5 rounded truncate w-full border border-amber-300">
                         <Sparkles className="w-2.5 h-2.5 shrink-0 text-amber-600" />
-                        <span className="truncate">முகூர்த்தம்</span>
+                        <span className="truncate">{isTa ? 'முகூர்த்தம்' : 'Muhurtham'}</span>
                       </span>
-                      <span className="inline-block sm:hidden w-2 h-2 rounded-full bg-amber-500 shadow-xs mr-1" title="சுப முகூர்த்தம்" />
+                      <span className="inline-block sm:hidden w-2 h-2 rounded-full bg-amber-500 shadow-xs mr-1" title={isTa ? 'சுப முகூர்த்தம்' : 'Muhurtham'} />
                     </>
                   )}
 
@@ -200,9 +207,9 @@ export const MonthGrid: React.FC<MonthGridProps> = ({ year, month, days, locale 
                   {data?.festival_info && (
                     <>
                       <span className="hidden sm:block text-[9px] font-bold text-white bg-[#C93B2B] px-1 py-0.5 rounded truncate shadow-xs">
-                        {data.festival_info}
+                        {translateObservanceList(data.festival_info, locale)}
                       </span>
-                      <span className="inline-block sm:hidden w-2 h-2 rounded-full bg-rose-600 shadow-xs" title={data.festival_info} />
+                      <span className="inline-block sm:hidden w-2 h-2 rounded-full bg-rose-600 shadow-xs" title={translateObservanceList(data.festival_info, locale)} />
                     </>
                   )}
                 </div>
@@ -228,8 +235,14 @@ export const MonthGrid: React.FC<MonthGridProps> = ({ year, month, days, locale 
                 {selectedWeekdayName}, {selectedDayNum} {selectedMonthName} {year}
               </h2>
               <p className="text-xs sm:text-sm font-bold text-[#78350F] mt-0.5">
-                {selectedDay.tamil_month ? `${selectedDay.tamil_month} மாதம் ${selectedDay.tamil_date}-ம் நாள்` : ''} 
-                {selectedDay.tamil_year ? ` • ${selectedDay.tamil_year} ஆண்டு` : ''}
+                {selectedDay.tamil_month
+                  ? isTa
+                    ? `${selectedDay.tamil_month} மாதம் ${selectedDay.tamil_date}-ம் நாள்`
+                    : `${translateTamilMonth(selectedDay.tamil_month, locale)} Month Day ${selectedDay.tamil_date}`
+                  : ''}
+                {selectedDay.tamil_year
+                  ? ` • ${translateTamilYear(selectedDay.tamil_year, locale)} ${isTa ? 'ஆண்டு' : 'Year'}`
+                  : ''}
               </p>
             </div>
           </div>
@@ -244,13 +257,13 @@ export const MonthGrid: React.FC<MonthGridProps> = ({ year, month, days, locale 
             )}
             {selectedDay.festival_info && (
               <span className="inline-flex items-center space-x-1 px-3 py-1 rounded-full text-xs font-black bg-[#C93B2B] text-white shadow-sm">
-                <span>{selectedDay.festival_info}</span>
+                <span>{translateObservanceList(selectedDay.festival_info, locale)}</span>
               </span>
             )}
             {selectedDay.day_auspicious && (
               <span className="inline-flex items-center space-x-1 px-3 py-1 rounded-full text-xs font-bold bg-[#E8F5E9] text-[#1B5E20] border border-[#81C784]">
                 <CheckCircle2 className="w-3.5 h-3.5 text-[#2E7D32]" />
-                <span>{selectedDay.day_auspicious}</span>
+                <span>{translateObservanceList(selectedDay.day_auspicious, locale)}</span>
               </span>
             )}
           </div>
@@ -314,15 +327,15 @@ export const MonthGrid: React.FC<MonthGridProps> = ({ year, month, days, locale 
             <div className="space-y-1.5 text-xs font-semibold text-[#1F1517]">
               <div>
                 <span className="text-[#5C5256] block text-[11px] font-medium">{dict.tithi}:</span>
-                <span className="font-extrabold text-[#8B1515]">{selectedDay.panchangam?.tithi || 'சதுர்த்தி'}</span>
+                <span className="font-extrabold text-[#8B1515]">{translatePanchangamPhrase(selectedDay.panchangam?.tithi || 'சதுர்த்தி', locale)}</span>
               </div>
               <div>
                 <span className="text-[#5C5256] block text-[11px] font-medium">{dict.nakshatra}:</span>
-                <span className="font-extrabold text-[#8B1515]">{selectedDay.panchangam?.nakshatra || 'அனுஷம்'}</span>
+                <span className="font-extrabold text-[#8B1515]">{translatePanchangamPhrase(selectedDay.panchangam?.nakshatra || 'அனுஷம்', locale)}</span>
               </div>
               <div>
                 <span className="text-[#5C5256] block text-[11px] font-medium">{dict.yogam}:</span>
-                <span className="font-bold text-[#1F1517]">{selectedDay.panchangam?.yogam || 'சித்த யோகம்'}</span>
+                <span className="font-bold text-[#1F1517]">{translateYogam(selectedDay.panchangam?.yogam || 'சித்த', locale)}</span>
               </div>
             </div>
           </div>

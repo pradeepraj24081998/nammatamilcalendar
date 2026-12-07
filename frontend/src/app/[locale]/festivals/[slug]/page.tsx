@@ -65,13 +65,30 @@ export default async function FestivalDetailPage({
 
   const isTa = locale === 'ta';
 
+  const FESTIVAL_ISO_DATES: Record<string, string> = {
+    pongal: '2026-01-15T06:00:00+05:30',
+    'thai-poosam': '2026-02-01T06:00:00+05:30',
+    'maha-shivaratri': '2026-02-15T18:00:00+05:30',
+    'masi-magam': '2026-03-02T06:00:00+05:30',
+    'panguni-uthiram': '2026-04-01T06:00:00+05:30',
+    'tamil-new-year': '2026-04-14T06:00:00+05:30',
+    'chitra-pournami': '2026-05-01T06:00:00+05:30',
+    'vaikasi-visakam': '2026-05-30T06:00:00+05:30',
+    'aadi-perukku': '2026-08-03T06:00:00+05:30',
+    'vinayagar-chaturthi': '2026-09-14T06:00:00+05:30',
+    navaratri: '2026-10-11T06:00:00+05:30',
+    deepavali: '2026-11-08T05:30:00+05:30',
+    'kanda-sashti': '2026-11-15T16:00:00+05:30',
+    'karthigai-deepam': '2026-11-24T18:00:00+05:30',
+  };
+
   // Schema.org structured data
   const eventSchemaJSONLD = {
     '@context': 'https://schema.org',
     '@type': 'Event',
     name: isTa ? fest.nameTa : fest.nameEn,
     description: isTa ? fest.significanceTa : fest.significanceEn,
-    startDate: '2026-01-15T06:00:00+05:30', // Updated per festival in schema
+    startDate: FESTIVAL_ISO_DATES[slug] || '2026-01-15T06:00:00+05:30',
     eventStatus: 'https://schema.org/EventScheduled',
     eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
     location: {
@@ -220,9 +237,6 @@ export default async function FestivalDetailPage({
           <p className="leading-relaxed text-[#29262A]">
             {isTa ? fest.significanceTa : fest.significanceEn}
           </p>
-          <div className="p-4 rounded-2xl bg-[#FFFDF8] border-l-4 border-[#8B1515] text-xs sm:text-sm text-[#5C5256] italic">
-            {isTa ? fest.significanceEn : fest.significanceTa}
-          </div>
         </section>
 
         {/* 2. How it is Celebrated in Tamil Nadu */}

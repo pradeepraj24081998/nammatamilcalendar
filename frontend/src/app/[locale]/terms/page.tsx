@@ -121,8 +121,8 @@ export default async function TermsPage({
         </h2>
         <p className="text-xs sm:text-sm text-[#5C5256]">
           {isEn
-            ? 'We reserve the right to modify, improve, or temporarily suspend portions of our service without prior notice as part of routine maintenance. For legal inquiries, please contact us at [YOUR EMAIL].'
-            : 'தளத்தின் செயல்பாட்டுத் தேவைகளுக்கேற்ப எவ்வித முன்னறிவிப்புமின்றியும் மேம்பாடுகளைச் செய்ய நிர்வாகத்திற்கு முழு உரிமை உண்டு. சட்ட ரீதியான தொடர்புகளுக்கு [YOUR EMAIL] என்ற முகவரியைப் பயன்படுத்தவும்.'}
+            ? 'We reserve the right to modify, improve, or temporarily suspend portions of our service without prior notice as part of routine maintenance. For legal inquiries, please contact us at arangaapradeep@gmail.com.'
+            : 'தளத்தின் செயல்பாட்டுத் தேவைகளுக்கேற்ப எவ்வித முன்னறிவிப்புமின்றியும் மேம்பாடுகளைச் செய்ய நிர்வாகத்திற்கு முழு உரிமை உண்டு. சட்ட ரீதியான தொடர்புகளுக்கு arangaapradeep@gmail.com என்ற முகவரியைப் பயன்படுத்தவும்.'}
         </p>
       </section>
     </article>

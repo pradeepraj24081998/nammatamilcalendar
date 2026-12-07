@@ -1,4 +1,4 @@
-const CACHE_NAME = 'nammatamilcalendar-v2';
+const CACHE_NAME = 'nammatamilcalendar-v3';
 const OFFLINE_URL = '/offline.html';
 
 const PRECACHE_ASSETS = [

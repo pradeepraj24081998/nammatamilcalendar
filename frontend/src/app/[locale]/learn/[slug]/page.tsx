@@ -176,9 +176,6 @@ export default async function GuideArticlePage({
             <div className="space-y-3 whitespace-pre-line text-[#29262A] leading-relaxed">
               <p>{isTa ? sec.contentTa : sec.contentEn}</p>
             </div>
-            <div className="p-4 rounded-2xl bg-[#FFFDF8] border-l-4 border-[#8B1515] text-xs sm:text-sm text-[#5C5256] italic whitespace-pre-line">
-              <p>{isTa ? sec.contentEn : sec.contentTa}</p>
-            </div>
           </section>
         ))}
 

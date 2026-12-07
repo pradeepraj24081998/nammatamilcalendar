@@ -49,15 +49,27 @@ export default async function ToolsHubPage({
     },
     {
       href: `/${locale}/tools/nalla-neram-finder`,
-      title: isTa ? 'நல்ல நேரம் & இராகு காலம் கண்டறிதல்' : 'Nalla Neram & Rahu Kalam Finder',
+      title: isTa ? 'நல்ல நேரம், கௌரி & ஹோரை தேடி (City Adjust)' : 'City Nalla Neram, Gowri & Hora Finder',
       desc: isTa
-        ? 'குறிப்பிட்ட நாளில் சுப காரியங்களுக்கான காலை/மாலை நல்ல நேரம், கௌரி நல்ல நேரம் மற்றும் தவிர்க்க வேண்டிய இராகு காலம், எமகண்டம்.'
-        : 'Instant auspicious timings checker: Morning/Evening Nalla Neram, Gowri Nalla Neram, and inauspicious hours like Rahu Kalam.',
+        ? 'சென்னை, மதுரை, கோயம்புத்தூர், சிங்கப்பூர், மலேசியா, இலங்கை நகரங்களின் சூரிய உதயத்திற்கு ஏற்ப நல்ல நேரம், கௌரி பஞ்சாங்கம் & நவகிரக ஹோரை அட்டவணை.'
+        : 'Sunrise-adjusted Nalla Neram, Rahu Kalam, full 8-slot Gowri Panchangam, and 12-hour Planetary Hora table for Tamil Nadu and global cities.',
       icon: Clock,
-      badge: isTa ? 'தினசரி பயன்பாடு' : 'Daily Essential',
+      badge: isTa ? 'நகர நேரக் கணிப்பு' : 'Global Cities',
       features: isTa
-        ? ['சுப & அசுப நேரங்கள்', 'கௌரி நல்ல நேரம்', 'சுப முகூர்த்தக் குறிப்பு']
-        : ['Auspicious & Inauspicious', 'Gowri Timings', 'Muhurtham Indicators'],
+        ? ['10+ உலக நகரங்கள் (SG, MY, SL)', 'முழு 8 பிரிவு கௌரி பஞ்சாங்கம்', '12 மணி நேர ஹோரை அட்டவணை']
+        : ['10+ Global Cities (SG, MY, SL)', 'Full 8-Slot Gowri Table', '12-Hour Planetary Horas'],
+    },
+    {
+      href: `/${locale}/tools/tarabalam-chandrashtamam`,
+      title: isTa ? 'நட்சத்திர தாராபலம் & சந்திராஷ்டமம் கணிப்பான்' : 'Tarabalam & Chandrashtamam Checker',
+      desc: isTa
+        ? 'உங்கள் ஜென்ம நட்சத்திரத்திற்கு இன்றைய தாராபலம் (சம்பத், க்ஷேமம், சாதகம்) சாதகமா என்பதையும், உங்கள் ராசிக்கு அடுத்த சந்திராஷ்டம தேதிகளையும் கண்டறியுங்கள்.'
+        : 'Personalized 9-fold Tarabalam compatibility calculator for your birth Nakshatra plus upcoming Chandrashtamam dates for your Moon sign.',
+      icon: Sparkles,
+      badge: isTa ? 'பிரத்யேக கருவி' : 'Unique Utility',
+      features: isTa
+        ? ['27 நட்சத்திர தாராபலம்', '12 ராசி சந்திராஷ்டமம்', 'அடுத்த 6 சந்திராஷ்டம நாட்கள்']
+        : ['27 Nakshatra Tarabalam', '12 Rasi Chandrashtamam', 'Next 6 Alert Dates'],
     },
   ];
 

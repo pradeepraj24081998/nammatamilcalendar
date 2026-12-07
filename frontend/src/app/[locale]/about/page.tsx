@@ -118,18 +118,18 @@ export default async function AboutPage({
         <p className="text-xs sm:text-sm leading-relaxed text-[#1F1517]">
           {isEn ? (
             <>
-              Namma Tamil Calendar is an independent digital cultural publication curated and engineered by <strong>[YOUR NAME]</strong> (Founder & Chief Architect). The editorial desk is supported by native Tamil scholars and astrological contributors who verify festival observances, Viratham dates, and Panchangam data points before publishing.
+              Namma Tamil Calendar is an independent digital cultural publication curated and engineered by <strong>Pradeep Raj</strong> (Founder & Chief Architect). The editorial desk is supported by native Tamil scholars and astrological contributors who verify festival observances, Viratham dates, and Panchangam data points before publishing.
             </>
           ) : (
             <>
-              நம்ம தமிழ் காலண்டர் தளம் <strong>[YOUR NAME]</strong> (நிறுவனர் மற்றும் முதன்மை மென்பொருள் வடிவமைப்பாளர்) அவர்களின் தலைமையிலான ஆசிரியர் குழுவால் நிர்வகிக்கப்படுகிறது. பஞ்சாங்கக் குறிப்புகள், அரசு விடுமுறை அறிவிப்புகள் மற்றும் விரத தினங்களை பாரம்பரிய தமிழ் ஆய்வாளர்களின் வழிகாட்டுதலுடன் சரிபார்த்து வெளியிடுகிறோம்.
+              நம்ம தமிழ் காலண்டர் தளம் <strong>Pradeep Raj</strong> (நிறுவனர் மற்றும் முதன்மை மென்பொருள் வடிவமைப்பாளர்) அவர்களின் தலைமையிலான ஆசிரியர் குழுவால் நிர்வகிக்கப்படுகிறது. பஞ்சாங்கக் குறிப்புகள், அரசு விடுமுறை அறிவிப்புகள் மற்றும் விரத தினங்களை பாரம்பரிய தமிழ் ஆய்வாளர்களின் வழிகாட்டுதலுடன் சரிபார்த்து வெளியிடுகிறோம்.
             </>
           )}
         </p>
         <div className="flex flex-wrap items-center gap-3 pt-1 text-xs font-bold text-[#8B1515]">
           <span className="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-xl bg-white border border-[#EBDCCF]">
             <Mail className="w-3.5 h-3.5 text-[#C93B2B]" />
-            <span>Editorial Desk: [YOUR EMAIL]</span>
+            <span>Editorial Desk: arangaapradeep@gmail.com</span>
           </span>
           <span className="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-xl bg-white border border-[#EBDCCF]">
             <Clock className="w-3.5 h-3.5 text-[#D4AF37]" />

@@ -15,6 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/tools',
     '/tools/date-converter',
     '/tools/nalla-neram-finder',
+    '/tools/tarabalam-chandrashtamam',
     '/calendar/year/2026',
     '/calendar/year/2027',
     '/about',

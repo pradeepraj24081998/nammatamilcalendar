@@ -5,8 +5,16 @@ import { DailyCalendarCard } from '@/components/calendar/DailyCalendarCard';
 import { DateSelector } from '@/components/calendar/DateSelector';
 import { AdContainer } from '@/components/ui/AdContainer';
 import { Locale } from '@/lib/types';
-import { getDictionary } from '@/lib/i18n';
-import { Sparkles, Compass, AlertTriangle, ShieldCheck, Sun, Moon } from 'lucide-react';
+import {
+  translateTamilMonth,
+  translateTamilYear,
+  translatePirai,
+  translatePanchangamPhrase,
+  translateSoolam,
+  translateParigaram,
+  translateObservanceList,
+} from '@/lib/panchangamEngine';
+import { Sparkles } from 'lucide-react';
 import type { Metadata } from 'next';
 
 export const revalidate = 86400;
@@ -33,14 +41,12 @@ export async function generateMetadata({
         en: `https://nammatamilcalendar.in/en/calendar/${date}`,
       },
     },
-    // Prevent search engine index bloat from 700+ daily sheets per AdSense guidelines
     robots: {
       index: false,
       follow: true,
     },
   };
 }
-
 
 export default async function DatePage({
   params,
@@ -51,30 +57,26 @@ export default async function DatePage({
   const locale: Locale = resolvedParams.locale === 'en' ? 'en' : 'ta';
   const { date } = resolvedParams;
   const isTa = locale === 'ta';
-  const dict = getDictionary(locale);
 
   const dayData = await fetchDayCalendar(date);
   if (!dayData) {
     notFound();
   }
 
-  // Generate authentic day summary based on data
-  const tithi = dayData.panchangam?.tithi || 'சுப திதி';
-  const nakshatra = dayData.panchangam?.nakshatra || 'சுப நட்சத்திரம்';
-
-  // Format pirai properly from upstream database shorthand:
-  // 'V' = வளர்பிறை (Shukla Paksha / Waxing Moon)
-  // 'T' = தேய்பிறை (Krishna Paksha / Waning Moon)
-  const rawPirai = dayData.panchangam?.pirai || '';
-  const isTheypirai = rawPirai === 'T' || rawPirai.includes('தேய்பிறை');
-  const piraiTa = isTheypirai ? 'தேய்பிறை' : 'வளர்பிறை';
-  const piraiEn = isTheypirai ? 'Waning Moon (Krishna Paksha)' : 'Waxing Moon (Shukla Paksha)';
+  const tithi = translatePanchangamPhrase(dayData.panchangam?.tithi || 'சுப திதி', locale);
+  const nakshatra = translatePanchangamPhrase(dayData.panchangam?.nakshatra || 'சுப நட்சத்திரம்', locale);
+  const piraiLabel = translatePirai(dayData.panchangam?.pirai, locale);
+  const tamilMonth = translateTamilMonth(dayData.tamil_month, locale);
+  const tamilYear = translateTamilYear(dayData.tamil_year, locale);
 
   const nallaMorn = dayData.auspicious_timings?.nalla_neram_morning || '09:15 - 10:15';
   const nallaEve = dayData.auspicious_timings?.nalla_neram_evening || '04:45 - 05:45';
-  const soolam = dayData.additional_details?.soolam || 'வடக்கு';
-  const parigaram = dayData.additional_details?.parigaram || 'பால்';
-  const festivalTitle = dayData.festival_info || dayData.day_auspicious || dayData.festival_addon;
+  const soolam = translateSoolam(dayData.additional_details?.soolam || 'வடக்கு', locale);
+  const parigaram = translateParigaram(dayData.additional_details?.parigaram || 'பால்', locale);
+  const festivalTitle = translateObservanceList(
+    dayData.festival_info || dayData.day_auspicious || dayData.festival_addon,
+    locale
+  );
 
   return (
     <div className="space-y-6">
@@ -92,8 +94,8 @@ export default async function DatePage({
         <p className="text-xs sm:text-sm text-[#29262A] leading-relaxed">
           {isTa ? (
             <>
-              இன்று <strong>{dayData.tamil_month} மாதம் {dayData.tamil_date}-ம் நாள் ({dayData.tamil_year} ஆண்டு)</strong>.
-              சந்திரனின் சஞ்சாரப்படி <strong>{piraiTa}</strong> காலமாகும். இன்றைய முதன்மை திதி <strong>{tithi}</strong> மற்றும் நட்சத்திரம் <strong>{nakshatra}</strong> ஆகும்.
+              இன்று <strong>{tamilMonth} மாதம் {dayData.tamil_date}-ம் நாள் ({tamilYear} ஆண்டு)</strong>.
+              சந்திரனின் சஞ்சாரப்படி <strong>{piraiLabel}</strong> காலமாகும். இன்றைய முதன்மை திதி <strong>{tithi}</strong> மற்றும் நட்சத்திரம் <strong>{nakshatra}</strong> ஆகும்.
               இன்றைய காலை நல்ல நேரம் <strong>{nallaMorn}</strong> மற்றும் மாலை நல்ல நேரம் <strong>{nallaEve}</strong> ஆகும்.
               பயணத்திற்கான சூலம் <strong>{soolam}</strong> திசையில் உள்ளது; அதற்கான பரிகாரம் <strong>{parigaram}</strong>.
               {festivalTitle && (
@@ -104,10 +106,10 @@ export default async function DatePage({
             </>
           ) : (
             <>
-              Today is <strong>{dayData.tamil_month} {dayData.tamil_date}, {dayData.tamil_year} year</strong>.
-              The day falls under the <strong>{piraiEn}</strong> phase with prevailing Tithi <strong>{tithi}</strong> and Nakshatra <strong>{nakshatra}</strong>.
+              Today corresponds to <strong>{tamilMonth} Day {dayData.tamil_date}, {tamilYear} Year</strong>.
+              The lunar cycle is <strong>{piraiLabel}</strong> with prevailing Tithi <strong>{tithi}</strong> and Nakshatra <strong>{nakshatra}</strong>.
               Auspicious Nalla Neram intervals are <strong>{nallaMorn}</strong> in the morning and <strong>{nallaEve}</strong> in the evening.
-              The travel Soolam direction is <strong>{soolam}</strong> with recommended remedy (Parigaram) being <strong>{parigaram}</strong>.
+              Travel Soolam direction is <strong>{soolam}</strong> with recommended Parigaram remedy: <strong>{parigaram}</strong>.
               {festivalTitle && (
                 <span className="text-[#8B1515] font-bold block mt-1">
                   ★ Special Observance: {festivalTitle}.

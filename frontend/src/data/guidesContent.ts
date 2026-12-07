@@ -331,5 +331,238 @@ export const GUIDES_DATA: Record<string, GuideArticle> = {
       },
     ],
   },
+
+  'gowri-panchangam-hora-guide': {
+    slug: 'gowri-panchangam-hora-guide',
+    titleTa: 'கௌரி பஞ்சாங்கம் & நவகிரக ஹோரை: சுப நேரம் தேர்ந்தெடுக்கும் முழு வழிகாட்டி',
+    titleEn: 'Gowri Panchangam & Planetary Horas: Complete Timing Guide',
+    summaryTa: 'உத்தி, அமிர்தம், லாபம், தனம், சுகம் ஆகிய 5 சுப கௌரி நேரங்களும், குரு, சுக்கிரன், புதன் ஹோரைகளைப் பயன்படுத்தி வெற்றி பெறும் ரகசியமும்.',
+    summaryEn: 'Learn how to combine Tamil Gowri Panchangam (Amirtham, Dhanam, Labam, Uthi, Sugam) with Chaldean Planetary Horas to schedule key life and business tasks.',
+    readTime: '7 min read',
+    sections: [
+      {
+        headingTa: '1. கௌரி பஞ்சாங்கத்தின் 8 பிரிவுகள் (5 சுபம், 3 அசுபம்)',
+        headingEn: '1. The Eight Gowri Segments (5 Auspicious vs 3 Inauspicious)',
+        contentTa:
+          'பகல் மற்றும் இரவு ஆகிய ஒவ்வொன்றையும் சூரிய உதயம் மற்றும் அஸ்தமனத்தை அடிப்படையாகக் கொண்டு 8 சம பாகங்களாகப் பிரிப்பதே கௌரி பஞ்சாங்கம் ஆகும்:\n' +
+          '• சுப கௌரி நேரங்கள் (5): அமிர்தம் (அனைத்திற்கும் உத்தமம்), உத்தி (புதிய முயற்சி & கல்வி), லாபம் (வியாபாரம் & பண வரவு), தனம் (சேமிப்பு & நகை வாங்க), சுகம் (பயணம் & குடும்ப சுபம்).\n' +
+          '• தவிர்க்க வேண்டிய நேரங்கள் (3): ரோகம் (உடல்நலக் குறைவு/மந்தம்), சோரம் (நஷ்ட அபாயம்/ஒப்பந்தம் தவிர்க்க), விஷம் (மிக அசுபம் — சுப காரியங்கள் கூடாது).',
+        contentEn:
+          'Gowri Panchangam divides daylight (Sunrise to Sunset) and nighttime (Sunset to Sunrise) into eight equal segments of roughly 90 minutes each:\n' +
+          '• 5 Auspicious Periods: Amirtham (supreme for all starts), Uthi (initiative & learning), Labam (trade & profit), Dhanam (finance & gold), and Sugam (travel & harmony).\n' +
+          '• 3 Periods to Avoid: Rogam (ill-health/sluggishness), Soram (risk of loss/avoid contracts), and Visham (unfavorable — postpone critical launches).',
+      },
+      {
+        headingTa: '2. நவகிரக ஹோரை (Planetary Hora) கணக்கீட்டு முறை',
+        headingEn: '2. How Planetary Horas Work in Daily Practice',
+        contentTa:
+          'சூரிய உதயம் முதல் அடுத்த சூரிய உதயம் வரை உள்ள 24 மணி நேரத்தில் ஒவ்வொரு மணி நேரமும் ஒரு கிரகத்தால் ஆளப்படுகிறது. அன்றைய கிழமையின் அதிபதி கிரகத்தின் ஹோரையே சூரிய உதயத்தின் முதல் ஹோரையாக அமையும் (ஞாயிறு - சூரியன், திங்கள் - சந்திரன், செவ்வாய் - செவ்வாய், புதன் - புதன், வியாழன் - குரு, வெள்ளி - சுக்கிரன், சனி - சனி). குரு ஹோரை பணம் & ஆன்மிகத்திற்கும், சுக்கிர ஹோரை திருமணம் & கலைக்கும், புதன் ஹோரை கல்வி & வியாபாரத்திற்கும் மிகச் சிறந்தது.',
+        contentEn:
+          'Each hour from sunrise is ruled by one of the seven classical planets in Chaldean order (Sun, Venus, Mercury, Moon, Saturn, Jupiter, Mars), starting with the planet governing the weekday. Jupiter (Guru) Hora excels for finance and wisdom, Venus (Sukra) for marriage and luxuries, and Mercury (Budha) for education and trade.',
+      },
+      {
+        headingTa: '3. இராகு காலம் இருக்கும்போது கௌரி நல்ல நேரம் பார்க்கலாமா?',
+        headingEn: '3. How to Resolve Overlap with Rahu Kalam?',
+        contentTa:
+          'சில நாட்களில் சுப கௌரி நேரமும் இராகு காலம் அல்லது எமகண்டமும் ஒரே நேரத்தில் வரக்கூடும். அத்தகைய சூழலில், மிக முக்கிய சுப நிகழ்வுகளுக்கு இராகு காலம் & எமகண்டம் இல்லாத சுப கௌரி அல்லது குரு/சுக்கிர ஹோரையைத் தேர்ந்தெடுப்பதே பாரம்பரிய பஞ்சாங்க மரபாகும்.',
+        contentEn:
+          'Occasionally an auspicious Gowri window overlaps with Rahu Kalam or Yamagandam. Traditional practitioners always filter out Rahu Kalam and Yamagandam first, then pick a clean Amirtham, Labam, or Guru/Sukra Hora slot.',
+      },
+    ],
+    faqs: [
+      {
+        qTa: 'அவசர மருத்துவ உதவிக்கு கௌரி நேரம் பார்க்க வேண்டுமா?',
+        aTa: 'இல்லை. அவசர மருத்துவம், உயிர்காக்கும் உதவி மற்றும் அன்றாட வழக்கமான கடமைகளுக்கு கௌரி நேரமோ இராகு காலமோ பார்க்கத் தேவையில்லை.',
+        qEn: 'Should we wait for Nalla Neram during medical emergencies?',
+        aEn: 'Never. Traditional Tamil Panchangam explicitly exempts medical emergencies, urgent charity, and routine daily obligations from timing restrictions.',
+      },
+    ],
+  },
+
+  'chandrashtamam-tarabalam-guide': {
+    slug: 'chandrashtamam-tarabalam-guide',
+    titleTa: 'சந்திராஷ்டமம் & நட்சத்திர தாராபலம்: முழு விளக்கம் மற்றும் எளிய பரிகாரங்கள்',
+    titleEn: 'Chandrashtamam & Tarabalam Explained: Calculation & Remedies',
+    summaryTa: 'சந்திராஷ்டமம் எவ்வாறு கணக்கிடப்படுகிறது? 27 நட்சத்திரங்களுக்கான 9 தாராபல வரிசைகள் என்ன? சந்திராஷ்டம நாட்களில் கடைப்பிடிக்க வேண்டிய எளிய வழிமுறைகள்.',
+    summaryEn: 'Understand why the Moon in the 8th house creates Chandrashtamam, how the 9-star Tarabalam cycle works for your birth star, and practical ways to navigate both.',
+    readTime: '7 min read',
+    sections: [
+      {
+        headingTa: '1. சந்திராஷ்டமம் என்றால் என்ன? ஏன் 2¼ நாட்கள் நீடிக்கிறது?',
+        headingEn: '1. Why Chandrashtamam Lasts ~2.25 Days Per Month',
+        contentTa:
+          'சந்திரன் ஒரு ராசியைக் கடக்க சுமார் இரண்டேகால் நாட்கள் எடுத்துக்கொள்கிறார். உங்கள் ஜென்ம ராசிக்கு 8-ஆவது ராசியில் சந்திரன் சஞ்சரிக்கும் காலமே "சந்திராஷ்டமம்" (சந்திரன் + அஷ்டமம் = 8-ஆம் இடம்) எனப்படுகிறது. மனோகாரகனான சந்திரன் அஷ்டம ஸ்தானத்தில் இருக்கும்போது மன சஞ்சலம், அவசர முடிவுகள், வாகனக் கவனம் மற்றும் கருத்து வேறுபாடுகள் ஏற்பட வாய்ப்புள்ளதால் நிதானம் காக்க அறிவுறுத்தப்படுகிறது.',
+        contentEn:
+          'The Moon takes roughly 2.25 days to transit a single zodiac sign. When the Moon moves through the 8th house from your Janma Rasi (Moon sign), that window is called Chandrashtamam. Because the Moon governs emotions and mental clarity, elders advise avoiding impulsive arguments, major contracts, and long risky trips during these two days.',
+      },
+      {
+        headingTa: '2. நட்சத்திர தாராபலம் (Tarabalam) கணிக்கும் எளிய சூத்திரம்',
+        headingEn: '2. The 9-Fold Tarabalam Compatibility Formula',
+        contentTa:
+          'உங்கள் பிறந்த நட்சத்திரத்தில் இருந்து அன்றைய நட்சத்திரம் வரை எண்ணி, அந்த எண்ணை 9-ஆல் வகுக்கக் கிடைக்கும் மீதி:\n' +
+          '• 1 (ஜென்ம தாரை): மத்திமம் — உடல்நலக் கவனம் தேவை.\n' +
+          '• 2 (சம்பத் தாரை): உத்தமம் — செல்வம் & தொழில் வளர்ச்சி.\n' +
+          '• 3 (விபத் தாரை): தவிர்க்கவும் — இடையூறு வரலாம்.\n' +
+          '• 4 (க்ஷேம தாரை): சுபம் — பாதுகாப்பு & சுக நலம்.\n' +
+          '• 5 (பிரத்யக் தாரை): தவிர்க்கவும் — வீண் தர்க்கம் தவிர்க்க.\n' +
+          '• 6 (சாதக தாரை): மிக நன்று — காரிய சித்தி & வெற்றி.\n' +
+          '• 7 (வத தாரை): தவிர்க்கவும் — புதிய முதலீடு கூடாது.\n' +
+          '• 8 (மைத்ர தாரை): நன்று — நட்பு & கூட்டாண்மை.\n' +
+          '• 9 (பரம மைத்ரம்): அதி உத்தமம் — சகல சுப காரியங்களுக்கும் ஏற்றது.',
+        contentEn:
+          'Count from your birth Nakshatra to today’s Nakshatra and divide by 9. Remainder 2 (Sampat), 4 (Kshema), 6 (Sadhaka), 8 (Mitra), and 9 (Parama Mitra) are favorable. Remainders 3 (Vipat), 5 (Pratyak), and 7 (Vadha) indicate caution for major starts.',
+      },
+      {
+        headingTa: '3. சந்திராஷ்டம நாட்களில் செய்ய வேண்டிய எளிய பரிகாரங்கள்',
+        headingEn: '3. Practical Conduct & Spiritual Remedies on Chandrashtamam',
+        contentTa:
+          'சந்திராஷ்டமம் என்பது பயப்பட வேண்டிய நாளல்ல; விழிப்புணர்வோடு இருக்க வேண்டிய நாள். அன்று அதிகாலையில் விநாயகர் அல்லது குலதெய்வத்தை வணங்கிவிட்டுப் பணிகளைத் தொடங்குங்கள். முக்கிய ஆவணங்களில் கையெழுத்திடுவதை ஒருநாள் தள்ளிப் போட முடிந்தால் நல்லது; அவசியமானால் பெரியோர்களின் ஆலோசனையோடு செயல்படுங்கள்.',
+        contentEn:
+          'Chandrashtamam is not a day of fear — it is simply a mindfulness reminder. Start the morning with calm meditation or Ganesha prayers, double-check communications, drive carefully, and defer irreversible agreements if possible.',
+      },
+    ],
+    faqs: [
+      {
+        qTa: 'ஒரே ராசிக்கு எந்தெந்த நட்சத்திரங்கள் சந்திராஷ்டமம் ஆகும்?',
+        aTa: 'ஒரு ராசிக்குள் உள்ள 2¼ நட்சத்திரங்கள் (மொத்தம் 3 நட்சத்திரப் பெயர்கள்) அன்றைய சந்திர சஞ்சாரத்தைப் பொறுத்து நாள்காட்டியில் சந்திராஷ்டம நட்சத்திரங்களாகக் குறிப்பிடப்படுகின்றன.',
+        qEn: 'How can I check my exact Chandrashtamam dates for 2026 & 2027?',
+        aEn: 'Use our interactive Tarabalam & Chandrashtamam Checker tool under Tools to view your personal status and the next 6 upcoming Chandrashtamam dates for your Moon sign.',
+      },
+    ],
+  },
+
+  'subha-muhurtham-wedding-rules': {
+    slug: 'subha-muhurtham-wedding-rules',
+    titleTa: 'சுப முகூர்த்தம் நிர்ணயிப்பது எப்படி? திருமண முகூர்த்த ஜோதிட விதிகள்',
+    titleEn: 'How Tamil Suba Muhurtham Dates Are Selected: Traditional Rules',
+    summaryTa: 'திருமண சுப முகூர்த்த நாளில் திதி, நட்சத்திரம், லக்ன சுத்தம், கரி நாள் விலக்கு, மற்றும் ஆடி-புரட்டாசி-மார்கழி மாதங்களின் சிறப்பு விதிகள்.',
+    summaryEn: 'A detailed breakdown of the classical Tamil astrological rules behind Suba Muhurtham dates: lunar phase, Nakshatra harmony, Lagna purity, and avoided months.',
+    readTime: '6 min read',
+    sections: [
+      {
+        headingTa: '1. திருமண முகூர்த்தத்திற்கு உகந்த திதிகள் மற்றும் கிழமைகள்',
+        headingEn: '1. Favorable Tithis, Weekdays, and Lunar Phases',
+        contentTa:
+          'பொதுவாக வளர்பிறை (சுக்கில பட்சம்) காலமே திருமண சுப முகூர்த்தங்களுக்கு முதன்மையாகத் தேர்ந்தெடுக்கப்படுகிறது. துவிதியை, திருதியை, பஞ்சமி, சப்தமி, தசமி, ஏகாதசி, துவாதசி, திரயோதசி ஆகிய திதிகளும்; திங்கள், புதன், வியாழன், வெள்ளி ஆகிய சுப கிரகக் கிழமைகளும் மிகச் சிறந்தவையாகும். அஷ்டமி, நவமி, சதுர்த்தசி, அமாவாசை திதிகள் திருமணத்திற்குத் தவிர்க்கப்படுகின்றன.',
+        contentEn:
+          'Shukla Paksha (waxing moon) is strongly favored for weddings as it symbolizes growth. Favorable Tithis include Dwitiya, Tritiya, Panchami, Saptami, Dasami, Ekadashi, Dwadashi, and Trayodashi on benefic weekdays (Monday, Wednesday, Thursday, Friday).',
+      },
+      {
+        headingTa: '2. சுப முகூர்த்த நட்சத்திரங்கள் & லக்ன சுத்தம்',
+        headingEn: '2. Auspicious Wedding Nakshatras & Lagnam Purity',
+        contentTa:
+          'ரோகிணி, மிருகசீரிஷம், மகம், உத்திரம், அஸ்தம், சுவாதி, அனுஷம், மூலம், உத்திராடம், திருவோணம், உத்திரட்டாதி, ரேவதி ஆகிய நட்சத்திரங்கள் திருமணத்திற்கு உகந்தவை. மேலும் முகூர்த்த லக்னத்திற்கு 7-ஆம் இடமும் 8-ஆம் இடமும் பாப கிரகங்கள் இன்றிச் சுத்தமாக இருப்பதும், மணமக்கள் இருவருக்கும் தாராபலம் மற்றும் சந்திரபலம் அமைந்திருப்பதும் அவசியமாகும்.',
+        contentEn:
+          'Classic marriage Nakshatras include Rohini, Mrigashirsha, Magam, Uthiram, Hastham, Swathi, Anusham, Moolam, Uthiradam, Thiruvonam, Uthirattathi, and Revathi. Astrologers also verify that the 7th and 8th houses of the Muhurtham Lagnam are free of malefic afflictions and align with both bride and groom’s birth stars.',
+      },
+      {
+        headingTa: '3. கரி நாள் மற்றும் சூன்ய மாதங்களில் ஏன் முகூர்த்தம் இல்லை?',
+        headingEn: '3. Why Kari Naal and Sunya Months Are Skipped',
+        contentTa:
+          'தமிழ் நாட்காட்டியில் ஆண்டின் சில குறிப்பிட்ட சூரிய பாகை நாட்கள் "கரி நாள்" எனப்படுகின்றன. அந்நாட்களில் சுப முகூர்த்தங்கள் வைக்கப்படுவதில்லை. அதேபோல் ஆடி, புரட்டாசி, மார்கழி ஆகிய மாதங்கள் ஆன்மிக விரதம் மற்றும் இறை வழிபாட்டிற்காக ஒதுக்கப்பட்டுள்ளதால் குடும்ப சுப நிகழ்வுகள் தை, மாசி, பங்குனி, சித்திரை, வைகாசி, ஆனி, ஆவணி, ஐப்பசி, கார்த்திகை மாதங்களில் நடத்தப்படுகின்றன.',
+        contentEn:
+          'Specific solar-degree days marked as Kari Naal are excluded from auspicious calendars. Likewise, Aadi, Purattasi, and Margazhi are dedicated to intense temple festivals and spiritual austerity, reserving weddings for Thai, Masi, Panguni, Chithirai, Vaikasi, Aani, Avani, Aippasi, and Karthigai.',
+      },
+    ],
+    faqs: [
+      {
+        qTa: 'நாட்காட்டியில் உள்ள அனைத்து சுப முகூர்த்த நாட்களும் எல்லோருக்கும் பொருந்துமா?',
+        aTa: 'இல்லை. நாட்காட்டி என்பது பொதுவான சுப தினங்களை மட்டுமே காட்டும். உங்கள் குடும்பப் புரோகிதர் அல்லது ஜோதிடரிடம் மணமக்கள் ஜாதகத்தின்படி தாராபலம் மற்றும் சந்திரபலம் சரிபார்த்து இறுதி செய்ய வேண்டும்.',
+        qEn: 'Is every general Muhurtham date on the calendar suitable for every couple?',
+        aEn: 'Calendar Muhurthams indicate generally auspicious days. Individual couples should always verify personal Tarabalam, Chandrabalam, and Lagnam compatibility with a family astrologer.',
+      },
+    ],
+  },
+
+  'naal-vagai-mel-keezh-sama-nokku': {
+    slug: 'naal-vagai-mel-keezh-sama-nokku',
+    titleTa: 'மேல் நோக்கு நாள், கீழ் நோக்கு நாள், சம நோக்கு நாள் & வாஸ்து நாள் விளக்கம்',
+    titleEn: 'Mel Nokku, Keezh Nokku, Sama Nokku & Vasthu Days in Tamil Calendar',
+    summaryTa: 'விவசாயம், வீடு கட்டுதல், கிணறு தோண்டுதல் மற்றும் சுப காரியங்களுக்கு நட்சத்திரங்களின் அடிப்படையில் அமைந்த 3 வகை நாட்களும் வாஸ்து நாளும்.',
+    summaryEn: 'Discover the unique Tamil classification of days into Upward, Downward, and Balanced based on the 27 Nakshatras, plus Vasthu Day and Kari Naal guidelines.',
+    readTime: '6 min read',
+    sections: [
+      {
+        headingTa: '1. மேல் நோக்கு நாள் (Mel Nokku Naal — 9 நட்சத்திரங்கள்)',
+        headingEn: '1. Mel Nokku Naal (Upward-Looking Days)',
+        contentTa:
+          'ரோகிணி, திருவாதிரை, பூசம், உத்திரம், உத்திராடம், திருவோணம், அவிட்டம், சதயம், உத்திரட்டாதி ஆகிய 9 நட்சத்திரங்கள் வரும் நாட்கள் "மேல் நோக்கு நாள்" ஆகும். கட்டிடத்தின் சுவர்கள் எழுப்புதல், கூரை/மேல் தளம் அமைத்தல், தென்னை/மா போன்ற உயரமாக வளரும் மரங்கள் நடுதல், கொடிப் பயிர்கள் பயிரிடுதல் மற்றும் புதிய பதவி ஏற்பிற்கு இந்த நாட்கள் மிகவும் உகந்தவை.',
+        contentEn:
+          'Days ruled by Rohini, Thiruvathirai, Poosam, Uthiram, Uthiradam, Thiruvonam, Avittam, Sathayam, or Uthirattathi are Mel Nokku Naal. Traditionally favored for raising building walls, roofing, planting tall trees/climbers, and career elevation.',
+      },
+      {
+        headingTa: '2. கீழ் நோக்கு நாள் (Keezh Nokku Naal — 9 நட்சத்திரங்கள்)',
+        headingEn: '2. Keezh Nokku Naal (Downward-Looking Days)',
+        contentTa:
+          'பரணி, கார்த்திகை, ஆயில்யம், மகம், பூரம், விசாகம், மூலம், பூராடம், பூரட்டாதி ஆகிய 9 நட்சத்திரங்கள் வரும் நாட்கள் "கீழ் நோக்கு நாள்" ஆகும். கிணறு வெட்டுதல், ஆழ்துளைக் கிணறு (Borewell) அமைத்தல், வீட்டின் அஸ்திவாரம் (Foundation) தோண்டுதல், குளம் தூர்வாருதல் மற்றும் மண்ணுக்கு அடியில் விளையும் கிழங்கு வகைகள் பயிரிடச் சிறந்தது.',
+        contentEn:
+          'Days ruled by Bharani, Krittika, Ayilyam, Magam, Pooram, Visakam, Moolam, Pooradam, or Poorattathi are Keezh Nokku Naal — best for digging foundations, wells, borewells, mining, and planting root crops.',
+      },
+      {
+        headingTa: '3. சம நோக்கு நாள் (Sama Nokku Naal — 9 நட்சத்திரங்கள்) & வாஸ்து நாள்',
+        headingEn: '3. Sama Nokku Naal (Balanced Days) & Vasthu Naal',
+        contentTa:
+          'அசுவினி, மிருகசீரிஷம், புனர்பூசம், ஹஸ்தம், சித்திரை, சுவாதி, அனுஷம், கேட்டை, ரேவதி ஆகிய 9 நட்சத்திரங்கள் "சம நோக்கு நாள்" ஆகும். பயணங்கள், வாகனப் பயன்பாடு, வியாபாரம் மற்றும் சமதளப் பணிகளுக்கு ஏற்றது. மேலும் ஆண்டில் 8 குறிப்பிட்ட நாட்களில் வாஸ்து பகவான் 90 நிமிடங்கள் விழித்திருக்கும் நேரம் "வாஸ்து நாள்" எனப்படும்; புதிய வீடு கட்டப் பூமி பூஜை செய்ய இது மிக உன்னதமான நாளாகும்.',
+        contentEn:
+          'Ashwini, Mrigashirsha, Punarpoosam, Hastham, Chithirai, Swathi, Anusham, Kettai, and Revathi form Sama Nokku Naal — ideal for travel, commerce, and balanced daily work. Separately, Vasthu Days mark the 8 annual 90-minute windows when Vasthu Purusha awakens for Bhoomi Pooja.',
+      },
+    ],
+    faqs: [
+      {
+        qTa: 'ஒரு நாளில் நட்சத்திரம் மாறினால் எந்த நாள் வகை எடுத்துக்கொள்ளப்படும்?',
+        aTa: 'பொதுவாகச் சூரிய உதயத்தின்போது எந்த நட்சத்திரம் உள்ளதோ அதன் அடிப்படையிலேயே அன்றைய நாள் வகை (மேல்/கீழ்/சம நோக்கு) காலண்டரில் குறிப்பிடப்படும்.',
+        qEn: 'Which Nakshatra decides Naal Vagai if stars change mid-day?',
+        aEn: 'Traditional Tamil almanacs determine the day’s Naal Vagai primarily from the Nakshatra prevailing at sunrise.',
+      },
+    ],
+  },
+
+  '60-tamil-years-prabhava-to-akshaya': {
+    slug: '60-tamil-years-prabhava-to-akshaya',
+    titleTa: '60 தமிழ் வருடங்களின் பெயர்கள் (பிரபவ முதல் அட்சய வரை) & பொருள்',
+    titleEn: 'Complete List of 60 Tamil Years (Prabhava to Akshaya Cycle)',
+    summaryTa: 'தமிழ் பஞ்சாங்கத்தின் 60 ஆண்டு சுழற்சி (பிரபவ முதல் அட்சய வரை), விசுவாவசு (2025-26), பராபவ (2026-27), பிலவங்க (2027-28) ஆண்டுகளின் சிறப்பு.',
+    summaryEn: 'Explore the traditional 60-year Jovian cycle of the Tamil calendar from Prabhava to Akshaya, including current years Visuvavasu, Parabhava, and Plavanga.',
+    readTime: '8 min read',
+    sections: [
+      {
+        headingTa: '1. அறுபது தமிழ் ஆண்டு சுழற்சி (60-Year Jovian Cycle)',
+        headingEn: '1. Why Does the Tamil Calendar Follow a 60-Year Cycle?',
+        contentTa:
+          'தமிழ் வானியல் மரபில், வியாழன் (குரு) மற்றும் சனி ஆகிய இரு பெரும் கோள்களின் சூரிய சுழற்சி இணைவைக் கொண்டு 60 ஆண்டுகள் ஒரு முழுமையான வட்டமாகக் கணக்கிடப்படுகின்றன. 1-ஆவது ஆண்டு பிரபவ (நல்ல தொடக்கம்) முதல் 60-ஆவது ஆண்டு அட்சய (குறையாத வளம்) வரை ஒவ்வொரு ஆண்டிற்கும் தனித்துவமான பெயரும் பலனும் உண்டு.',
+        contentEn:
+          'The 60-year Tamil calendar cycle (Samvatsara) aligns with the orbital resonance of Jupiter (Guru, ~12 years) and Saturn (Sani, ~30 years), completing a full celestial cycle every 60 solar years from Prabhava (1st) to Akshaya (60th).',
+      },
+      {
+        headingTa: '2. பிரபவ முதல் அட்சய வரை 60 ஆண்டுப் பட்டியல்',
+        headingEn: '2. All 60 Tamil Years in Order',
+        contentTa:
+          '1. பிரபவ | 2. விபவ | 3. சுக்ல | 4. பிரமோதூத | 5. பிரஜோத்பத்தி | 6. ஆங்கீரச | 7. ஸ்ரீமுக | 8. பவ | 9. யுவ | 10. தாது\n' +
+          '11. ஈஸ்வர | 12. வெகுதான்ய | 13. பிரமாதி | 14. விக்கிரம | 15. விஷு | 16. சித்திரபானு | 17. சுபானு | 18. தாரண | 19. பார்த்திப | 20. விய\n' +
+          '21. சர்வஜித்து | 22. சர்வதாரி | 23. விரோதி | 24. விக்ருதி | 25. கர | 26. நந்தன | 27. விஜய | 28. ஜய | 29. மன்மத | 30. துன்முகி\n' +
+          '31. ஹேவிளம்பி | 32. விளம்பி | 33. விகாரி | 34. சார்வரி | 35. பிலவ | 36. சுபகிருது | 37. சோபகிருது | 38. குரோதி | 39. விசுவாவசு (2025–26) | 40. பராபவ (2026–27)\n' +
+          '41. பிலவங்க (2027–28) | 42. கீலக | 43. சௌமிய | 44. சாதாரண | 45. விரோதிகிருது | 46. பரிதாபி | 47. பிரமாதீச | 48. ஆனந்த | 49. ராக்ஷச | 50. நள\n' +
+          '51. பிங்கள | 52. காளயுக்தி | 53. சித்தார்த்தி | 54. ரௌத்ரி | 55. துன்மதி | 56. துந்துபி | 57. ருத்ரோத்காரி | 58. ரக்தாக்ஷி | 59. குரோதன | 60. அட்சய.',
+        contentEn:
+          '1. Prabhava, 2. Vibhava, 3. Sukla, 4. Pramodoota, 5. Prajothpatti, 6. Angirasa, 7. Srimukha, 8. Bhava, 9. Yuva, 10. Dhatu, 11. Eswara, 12. Bahudhanya, 13. Pramathi, 14. Vikrama, 15. Vishu, 16. Chitrabhanu, 17. Subhanu, 18. Tharana, 19. Parthiba, 20. Viya, 21. Sarvajith, 22. Sarvadhari, 23. Virodhi, 24. Vikruthi, 25. Khara, 26. Nandana, 27. Vijaya, 28. Jaya, 29. Manmatha, 30. Dhunmuki, 31. Hevilambi, 32. Vilambi, 33. Vikari, 34. Sarvari, 35. Plava, 36. Subhakruthu, 37. Sobakruthu, 38. Krodhi, 39. Visuvavasu (2025–26), 40. Parabhava (2026–27), 41. Plavanga (2027–28), 42. Keelaka, 43. Saumya, 44. Sadharana, 45. Virodhikruthu, 46. Parithabi, 47. Pramadhicha, 48. Ananda, 49. Rakshasa, 50. Nala, 51. Pingala, 52. Kalayukthi, 53. Siddharthi, 54. Raudri, 55. Dunmathi, 56. Dundubhi, 57. Rudhrodhgari, 58. Raktakshi, 59. Krodhana, 60. Akshaya.',
+      },
+      {
+        headingTa: '3. 2026 & 2027 தமிழ் ஆண்டு மாற்றம்',
+        headingEn: '3. Current Tamil Years: Parabhava (2026–27) & Plavanga (2027–28)',
+        contentTa:
+          '2026 ஏப்ரல் 14 (சித்திரை 1) அன்று விசுவாவசு ஆண்டு நிறைவடைந்து 40-ஆவது தமிழ் ஆண்டான "பராபவ" (Parabhava) ஆண்டு பிறக்கிறது. தொடர்ந்து 2027 ஏப்ரல் 14 அன்று 41-ஆவது தமிழ் ஆண்டான "பிலவங்க" (Plavanga) ஆண்டு பிறக்கிறது.',
+        contentEn:
+          'On April 14, 2026 (Chithirai 1), the 39th year Visuvavasu concludes and the 40th year Parabhava begins. On April 14, 2027, the 41st Tamil year Plavanga commences.',
+      },
+    ],
+    faqs: [
+      {
+        qTa: 'தமிழ் புத்தாண்டு எப்போதும் ஏப்ரல் 14-இல் வருமா?',
+        aTa: 'பொதுவாக ஏப்ரல் 14 அன்றே (சில அரிய வானியல் ஆண்டுகளில் ஏப்ரல் 13 இரவு / 14 அதிகாலை) சூரியன் மேஷ ராசியில் பிரவேசிப்பதால் சித்திரை 1 கொண்டாடப்படுகிறது.',
+        qEn: 'Does Tamil New Year always fall on April 14?',
+        aEn: 'Yes, Chithirai 1 falls on April 14 in almost every year (and rarely on April 13/15 depending on the exact minute of Mesha Sankranti).',
+      },
+    ],
+  },
 };
 

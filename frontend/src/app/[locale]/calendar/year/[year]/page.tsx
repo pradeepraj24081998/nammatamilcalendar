@@ -61,7 +61,17 @@ export default async function YearPage({
   };
 
   const data = yearResponse || fallbackData;
-  const tamilYearTitle = yearNum === 2026 ? 'விசுவாவசு / பராபவ' : yearNum === 2027 ? 'பராபவ / பிலவ' : 'தமிழ்';
+  const tamilYearTitle = isTa
+    ? yearNum === 2026
+      ? 'விசுவாவசு / பராபவ'
+      : yearNum === 2027
+        ? 'பராபவ / பிலவங்க'
+        : 'தமிழ்'
+    : yearNum === 2026
+      ? 'Visuvavasu / Parabhava'
+      : yearNum === 2027
+        ? 'Parabhava / Plavanga'
+        : 'Tamil';
 
   return (
     <div className="space-y-8">

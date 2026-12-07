@@ -41,11 +41,11 @@ export default function NotFound() {
           </Link>
 
           <Link
-            href="/ta/calendar/month/2026/10"
+            href="/ta/festivals"
             className="p-3.5 rounded-2xl bg-[#FFF9F0] hover:bg-[#8B1515] text-[#8B1515] hover:text-white border border-[#EBDCCF] font-black text-xs sm:text-sm transition-all flex items-center justify-center space-x-2"
           >
-            <Compass className="w-4 h-4" />
-            <span>மாத காலண்டர் (Monthly)</span>
+            <Calendar className="w-4 h-4" />
+            <span>பண்டிகைகள் (Festivals)</span>
           </Link>
 
           <Link
