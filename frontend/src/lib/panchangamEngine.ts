@@ -982,3 +982,474 @@ export function calculateTarabalam(janmaStarIndex: number, dayNakshatraIndex: nu
     tara: TARA_RESULTS[taraIdx],
   };
 }
+
+// ============================================================================
+// 6. DETAILED 12-RASI DAILY INSIGHTS (CAREER, FINANCE, FAMILY/HEALTH, LUCKY)
+// ============================================================================
+
+export interface DetailedRasiInsight {
+  word: string;
+  tone: 'auspicious' | 'neutral' | 'caution';
+  summary: string;
+  career: string;
+  finance: string;
+  familyHealth: string;
+  luckyNumber: number;
+  luckyColor: string;
+}
+
+const RASI_PROFILES: Record<string, {
+  baseNum: number;
+  colorTa: string;
+  colorEn: string;
+  careerTa: Record<'auspicious' | 'neutral' | 'caution', string>;
+  careerEn: Record<'auspicious' | 'neutral' | 'caution', string>;
+  financeTa: Record<'auspicious' | 'neutral' | 'caution', string>;
+  financeEn: Record<'auspicious' | 'neutral' | 'caution', string>;
+  familyTa: Record<'auspicious' | 'neutral' | 'caution', string>;
+  familyEn: Record<'auspicious' | 'neutral' | 'caution', string>;
+}> = {
+  mesham: {
+    baseNum: 9,
+    colorTa: 'சிவப்பு / பவளம்',
+    colorEn: 'Coral Red',
+    careerTa: {
+      auspicious: 'தொழில் முயற்சிகளில் துணிச்சலான முன்னேற்றமும் மேலதிகாரிகள் பாராட்டும் கிட்டும்.',
+      neutral: 'வழக்கமான அலுவலகப் பணிகளில் கவனம் செலுத்தித் திட்டங்களைச் சீரமைக்கவும்.',
+      caution: 'வேலை இடத்தில் அவசர வாதங்களைத் தவிர்த்து நிதானமாகச் செயல்படவும்.',
+    },
+    careerEn: {
+      auspicious: 'Bold leadership at work earns recognition and speeds up pending tasks.',
+      neutral: 'Focus on organizing existing responsibilities rather than rushing new pitches.',
+      caution: 'Avoid impulsive debates with colleagues; verify details before committing.',
+    },
+    financeTa: {
+      auspicious: 'முடங்கிய பணம் கைக்கு வரவும் புதிய வருமான வாய்ப்புகளும் அமையும்.',
+      neutral: 'வரவு செலவைச் சமநிலையில் வைத்துச் சேமிப்பில் கவனம் செலுத்துங்கள்.',
+      caution: 'அவசரக் கடன் அல்லது தேவையற்ற ஆடம்பரச் செலவுகளைத் தள்ளிப் போடவும்.',
+    },
+    financeEn: {
+      auspicious: 'Pending dues may clear alongside encouraging trade inflows.',
+      neutral: 'Keep daily budgets steady and review recurring expenses calmly.',
+      caution: 'Postpone speculative spending or unplanned lending today.',
+    },
+    familyTa: {
+      auspicious: 'வீட்டில் உற்சாகமும் உடல் ஆரோக்கியத்தில் சுறுசுறுப்பும் நிறைந்திருக்கும்.',
+      neutral: 'குடும்பத்தினருடன் இனிமையான உரையாடல் மன அமைதி தரும்.',
+      caution: 'உணவு நேரத்தை ஒழுங்குபடுத்திச் சிறு தலைவலி, சோர்வைத் தவிர்க்கவும்.',
+    },
+    familyEn: {
+      auspicious: 'Cheerful home atmosphere and high physical energy throughout the day.',
+      neutral: 'Calm conversations at home bring reassurance and clarity.',
+      caution: 'Stay hydrated and avoid skipping meals to prevent fatigue.',
+    },
+  },
+  rishabam: {
+    baseNum: 6,
+    colorTa: 'வெள்ளை / சந்தனம்',
+    colorEn: 'Ivory White',
+    careerTa: {
+      auspicious: 'கலை, வியாபாரம் மற்றும் நிர்வாகத் துறைகளில் நிலையான வெற்றி கிடைக்கும்.',
+      neutral: 'பொறுமையுடன் பணிகளை முடிப்பதால் சக ஊழியர்களின் ஒத்துழைப்பு கிட்டும்.',
+      caution: 'பணியிட மாற்றம் அல்லது முக்கிய ஒப்பந்தங்களில் அவசரப்பட வேண்டாம்.',
+    },
+    careerEn: {
+      auspicious: 'Steady progress in business, creative fields, and client negotiations.',
+      neutral: 'Patient follow-through wins quiet support from team members.',
+      caution: 'Double-check paperwork before signing agreements or shifting schedules.',
+    },
+    financeTa: {
+      auspicious: 'குடும்பத் தேவைக்கான நகை, பொருள் சேர்க்கை மற்றும் லாபம் உண்டாகும்.',
+      neutral: 'நிலையான வருமானம் தொடரும்; நீண்டகால சேமிப்பைப் பற்றிச் சிந்திக்கலாம்.',
+      caution: 'விலை உயர்ந்த பொருட்களை வாங்கும் முன் விலை ஒப்பீடு செய்வது நல்லது.',
+    },
+    financeEn: {
+      auspicious: 'Favorable inflows supporting household upgrades and savings.',
+      neutral: 'Stable cash flow; ideal day to plan long-term deposits.',
+      caution: 'Compare prices carefully before committing to luxury purchases.',
+    },
+    familyTa: {
+      auspicious: 'குடும்பத்தில் சுப நிகழ்வுப் பேச்சுவார்த்தையும் மகிழ்ச்சியும் கூடும்.',
+      neutral: 'பெரியோர்களின் ஆலோசனை வீட்டுப் பிரச்சனைகளுக்குத் தீர்வு தரும்.',
+      caution: 'தொண்டை மற்றும் குரல் ஆரோக்கியத்தில் கவனம் தேவை; குளிர்ச்சியான உணவு தவிர்க்கவும்.',
+    },
+    familyEn: {
+      auspicious: 'Warm family gatherings and harmonious domestic discussions.',
+      neutral: 'Guidance from elders helps resolve minor household decisions.',
+      caution: 'Protect throat health and favor warm, home-cooked meals.',
+    },
+  },
+  mithunam: {
+    baseNum: 5,
+    colorTa: 'பச்சை',
+    colorEn: 'Emerald Green',
+    careerTa: {
+      auspicious: 'தகவல் தொடர்பு, எழுத்து, வியாபார ஒப்பந்தங்களில் சிறப்பான பலன் கிட்டும்.',
+      neutral: 'பல பணிகளை ஒரே நேரத்தில் செய்யாமல் முன்னுரிமை அடிப்படையில் முடிக்கவும்.',
+      caution: 'சொற்களில் கவனமும் மின்னஞ்சல்/தகவல் பரிமாற்றத்தில் தெளிவும் அவசியம்.',
+    },
+    careerEn: {
+      auspicious: 'Communication, writing, and commercial meetings bring strong results.',
+      neutral: 'Prioritize one task at a time instead of splitting focus.',
+      caution: 'Review messages carefully to prevent misunderstandings at work.',
+    },
+    financeTa: {
+      auspicious: 'சிறு முதலீடுகளும் வியாபாரக் கணக்குகளும் எதிர்பார்த்த லாபம் தரும்.',
+      neutral: 'வரவுக்கேற்ப செலவு செய்து நிதி நிலையைச் சீராகப் பராமரிக்கவும்.',
+      caution: 'ஆன்லைன் பரிவர்த்தனைகளில் கவனத்துடன் இருப்பது நலம்.',
+    },
+    financeEn: {
+      auspicious: 'Smart commercial trades and brokerage efforts yield gains.',
+      neutral: 'Balanced income and expenses keep savings intact.',
+      caution: 'Verify digital payment details twice before confirming transfers.',
+    },
+    familyTa: {
+      auspicious: 'நண்பர்கள் மற்றும் உறவினர்களின் வருகையால் வீட்டில் கலகலப்பு கூடும்.',
+      neutral: 'சகோதர-சகோதரிகளுடன் அன்பான தகவல் பரிமாற்றம் நிகழும்.',
+      caution: 'போதுமான தூக்கமும் கண் ஓய்வும் எடுத்துக்கொள்வது அவசியம்.',
+    },
+    familyEn: {
+      auspicious: 'Lively visits or calls from friends and relatives lift spirits.',
+      neutral: 'Supportive conversations with siblings or neighbors.',
+      caution: 'Limit late-night screen time and get adequate rest.',
+    },
+  },
+  katakam: {
+    baseNum: 2,
+    colorTa: 'வெண்மை / முத்து',
+    colorEn: 'Pearl White',
+    careerTa: {
+      auspicious: 'மக்கள் தொடர்பு, உணவு, மருத்துவம் மற்றும் சேவைத் துறைகளில் உயர்வு உண்டு.',
+      neutral: 'உணர்ச்சிவசப்படாமல் தொழில்முறை அணுகுமுறையுடன் செயல்படுங்கள்.',
+      caution: 'பணிச் சுமையால் மனச்சோர்வு ஏற்படாமல் திட்டமிட்டு வேலை செய்யவும்.',
+    },
+    careerEn: {
+      auspicious: 'Caregiving, hospitality, education, and public service shine today.',
+      neutral: 'Keep decisions objective rather than overly emotional.',
+      caution: 'Break large assignments into smaller steps to avoid overwhelm.',
+    },
+    financeTa: {
+      auspicious: 'வீடு, நிலம் மற்றும் தாய்வழி ஆதரவால் நிதி நிலை மேம்படும்.',
+      neutral: 'அத்தியாவசிய வீட்டுச் செலவுகள் கட்டுக்குள் இருக்கும்.',
+      caution: 'மற்றவர்களுக்காகப் பிணைக் கையெழுத்து இடுவதைத் தவிர்க்கவும்.',
+    },
+    financeEn: {
+      auspicious: 'Property matters and family support strengthen financial stability.',
+      neutral: 'Household expenses remain manageable and predictable.',
+      caution: 'Avoid standing surety or lending large sums informally.',
+    },
+    familyTa: {
+      auspicious: 'தாயார் மற்றும் குடும்பத்தினரின் அன்பால் மன நிறைவு உண்டாகும்.',
+      neutral: 'இறை வழிபாடும் தியானமும் மன அமைதியைத் தரும்.',
+      caution: 'வயிறு மற்றும் சீரண ஆரோக்கியத்திற்கு எளிய சைவ உணவு சிறந்தது.',
+    },
+    familyEn: {
+      auspicious: 'Deep emotional comfort and warmth from family members.',
+      neutral: 'Quiet prayer or evening meditation restores inner calm.',
+      caution: 'Choose light, easily digestible food for digestive comfort.',
+    },
+  },
+  simmam: {
+    baseNum: 1,
+    colorTa: 'தங்க மஞ்சள் / ஆரஞ்சு',
+    colorEn: 'Saffron Gold',
+    careerTa: {
+      auspicious: 'அரசுப் பணிகள், தலைமைப் பொறுப்பு மற்றும் மேடைப் பேச்சுகளில் வெற்றி கிட்டும்.',
+      neutral: 'தன்னம்பிக்கையுடன் பணியாற்றித் திட்டங்களை உரிய நேரத்தில் முடியுங்கள்.',
+      caution: 'அதிகாரத் தொனியைக் குறைத்து அனைவரையும் அரவணைத்துச் செல்லவும்.',
+    },
+    careerEn: {
+      auspicious: 'Leadership roles, government work, and presentations earn praise.',
+      neutral: 'Steady confidence keeps projects moving smoothly on schedule.',
+      caution: 'Stay receptive to team feedback and avoid rigid stances.',
+    },
+    financeTa: {
+      auspicious: 'பதவி உயர்வு அல்லது ஊக்கத்தொகை மூலம் பொருளாதார வளர்ச்சி உண்டு.',
+      neutral: 'முதலீடுகளை நிதானமாகப் பரிசீலித்து முடிவெடுக்கவும்.',
+      caution: 'கௌரவத்திற்காக அதிகம் செலவு செய்வதைத் தவிர்க்கவும்.',
+    },
+    financeEn: {
+      auspicious: 'Bonus, recognition, or authority-driven revenue lifts finances.',
+      neutral: 'Review portfolios patiently before making changes.',
+      caution: 'Avoid prestige-driven overspending today.',
+    },
+    familyTa: {
+      auspicious: 'குடும்பத்தில் உங்கள் மதிப்பும் மரியாதையும் உயரும் இனிய நாள்.',
+      neutral: 'தந்தை வழியில் நற்செய்தியும் ஆசியும் கிடைக்கும்.',
+      caution: 'வெயில் மற்றும் இரத்த அழுத்தத்தில் கவனம் செலுத்தி ஓய்வெடுக்கவும்.',
+    },
+    familyEn: {
+      auspicious: 'Respect and warmth from elders and children alike.',
+      neutral: 'Positive news or guidance from paternal relatives.',
+      caution: 'Take short breaks from heat and monitor stress levels.',
+    },
+  },
+  kanni: {
+    baseNum: 5,
+    colorTa: 'இளம் பச்சை',
+    colorEn: 'Sage Green',
+    careerTa: {
+      auspicious: 'கணக்கு, தணிக்கை, தொழில்நுட்பம் மற்றும் பகுப்பாய்வுப் பணிகளில் துல்லியம் கூடும்.',
+      neutral: 'சிறிய விவரங்களைச் சரிபார்த்துப் பணிகளை நேர்த்தியாக முடிக்கவும்.',
+      caution: 'மற்றவர்களின் குறைகளைப் பெரிதுபடுத்தாமல் அமைதியாகப் பணியாற்றவும்.',
+    },
+    careerEn: {
+      auspicious: 'Analytical, accounting, and software tasks proceed with precision.',
+      neutral: 'Attention to detail keeps quality high across routine tasks.',
+      caution: 'Avoid over-critiquing coworkers; focus on constructive fixes.',
+    },
+    financeTa: {
+      auspicious: 'கணக்கு வழக்குகளில் இருந்த சிக்கல் தீர்ந்து பண வரவு சீராகும்.',
+      neutral: 'திட்டமிட்ட பட்ஜெட் மூலம் சேமிப்பு உயரும்.',
+      caution: 'சிறிய ரசீதுகள் மற்றும் வரி ஆவணங்களைப் பத்திரமாகச் சரிபார்க்கவும்.',
+    },
+    financeEn: {
+      auspicious: 'Pending reconciliations settle cleanly with steady gains.',
+      neutral: 'Disciplined budgeting keeps monthly savings on track.',
+      caution: 'Double-check invoices and tax paperwork before filing.',
+    },
+    familyTa: {
+      auspicious: 'வீடு சுத்தம் மற்றும் ஒழுங்கமைப்புப் பணிகளில் குடும்ப ஒத்துழைப்பு கிட்டும்.',
+      neutral: 'குழந்தைகளின் கல்வி முன்னேற்றம் மகிழ்ச்சி தரும்.',
+      caution: 'நரம்புச் சோர்வு தவிர்க்க நடைப்பயிற்சி மேற்கொள்ளுங்கள்.',
+    },
+    familyEn: {
+      auspicious: 'Smooth household organization and shared family chores.',
+      neutral: 'Encouraging updates regarding children’s studies.',
+      caution: 'Take a brisk evening walk to clear mental fatigue.',
+    },
+  },
+  thulam: {
+    baseNum: 6,
+    colorTa: 'இளஞ்சிவப்பு / வெள்ளை',
+    colorEn: 'Pastel White',
+    careerTa: {
+      auspicious: 'கூட்டாண்மைத் தொழில், சட்டப் பணிகள் மற்றும் வடிவமைப்பில் வெற்றி உண்டு.',
+      neutral: 'நடுநிலையான அணுகுமுறையால் அலுவலகப் பிரச்சனைகளைச் சுமுகமாகத் தீர்ப்பீர்கள்.',
+      caution: 'முடிவெடுப்பதில் தாமதம் செய்யாமல் தெளிவான கால அட்டவணை வகுக்கவும்.',
+    },
+    careerEn: {
+      auspicious: 'Partnerships, legal counsel, and design work flourish today.',
+      neutral: 'Diplomatic balance helps resolve workplace friction smoothly.',
+      caution: 'Avoid indecision; set clear priorities early in the morning.',
+    },
+    financeTa: {
+      auspicious: 'வியாபாரக் கூட்டாளர்களால் லாபமும் புதிய வாடிக்கையாளர்களும் கிடைப்பர்.',
+      neutral: 'வருமானமும் செலவும் சமநிலையில் செல்லும்.',
+      caution: 'ஆடம்பர ஆடை-பொருள் செலவுகளைக் கட்டுப்படுத்துவது நலம்.',
+    },
+    financeEn: {
+      auspicious: 'Client referrals and partnership deals boost earnings.',
+      neutral: 'Balanced cash flow supports regular commitments.',
+      caution: 'Keep impulse lifestyle shopping under check.',
+    },
+    familyTa: {
+      auspicious: 'கணவன்-மனைவி இடையே அன்பும் புரிதலும் அதிகரிக்கும் நன்னாள்.',
+      neutral: 'சமூக நிகழ்வுகளில் கலந்துகொண்டு மகிழ்வீர்கள்.',
+      caution: 'போதுமான குடிநீர் அருந்தி சிறுநீரக-இடுப்பு ஆரோக்கியத்தைக் காக்கவும்.',
+    },
+    familyEn: {
+      auspicious: 'Harmony and mutual understanding flourish in marriage.',
+      neutral: 'Pleasant social interactions brighten the evening.',
+      caution: 'Drink plenty of water and maintain good posture at work.',
+    },
+  },
+  viruchigam: {
+    baseNum: 9,
+    colorTa: 'அடர் சிவப்பு',
+    colorEn: 'Crimson',
+    careerTa: {
+      auspicious: 'ஆராய்ச்சி, மருத்துவம், பொறியியல் மற்றும் சவாலான பணிகளில் வெற்றி கிட்டும்.',
+      neutral: 'ரகசியத் திட்டங்களை மற்றவர்களிடம் பகிராமல் அமைதியாகச் செயல்படுங்கள்.',
+      caution: 'உணர்ச்சி வேகத்தைக் கட்டுப்படுத்தி மேலதிகாரிகளுடன் இணக்கமாக இருக்கவும்.',
+    },
+    careerEn: {
+      auspicious: 'Research, medicine, engineering, and complex problem-solving thrive.',
+      neutral: 'Keep strategic plans confidential until execution is ready.',
+      caution: 'Channel intensity calmly; avoid sharp retorts at work.',
+    },
+    financeTa: {
+      auspicious: 'காப்பீடு, பரம்பரை சொத்து அல்லது பழைய முதலீடுகள் கைகொடுக்கும்.',
+      neutral: 'கடன் சுமையைக் குறைக்கும் திட்டங்களைச் செயல்படுத்தலாம்.',
+      caution: 'அதிக வட்டி அல்லது அபாயகரமான திட்டங்களில் முதலீடு செய்ய வேண்டாம்.',
+    },
+    financeEn: {
+      auspicious: 'Insurance settlements or long-held assets show positive progress.',
+      neutral: 'Good day to structure debt repayment systematically.',
+      caution: 'Steer clear of high-risk schemes promising quick returns.',
+    },
+    familyTa: {
+      auspicious: 'குலதெய்வ வழிபாடும் குடும்ப ஒற்றுமையும் மன பலத்தைத் தரும்.',
+      neutral: 'பழைய மனக்கசப்புகளை மறந்து குடும்பத்துடன் நேரம் செலவிடுங்கள்.',
+      caution: 'கூர்மையான கருவிகள் மற்றும் வாகன இயக்கத்தில் கூடுதல் கவனம் தேவை.',
+    },
+    familyEn: {
+      auspicious: 'Ancestral prayers and family solidarity strengthen resolve.',
+      neutral: 'Let go of past grievances and enjoy quiet dinner together.',
+      caution: 'Drive carefully and stay mindful around sharp tools.',
+    },
+  },
+  dhanusu: {
+    baseNum: 3,
+    colorTa: 'மஞ்சள்',
+    colorEn: 'Turmeric Yellow',
+    careerTa: {
+      auspicious: 'கல்வி, ஆலோசனை, சட்டம் மற்றும் வெளிநாட்டுத் தொடர்புகளில் முன்னேற்றம் உண்டு.',
+      neutral: 'நீண்டகால இலக்குகளை நோக்கி நிதானமாக அடி எடுத்து வையுங்கள்.',
+      caution: 'நிறைவேற்ற முடியாத வாக்குறுதிகளைப் பணியிடத்தில் கொடுக்க வேண்டாம்.',
+    },
+    careerEn: {
+      auspicious: 'Teaching, advisory, publishing, and international work excel.',
+      neutral: 'Align daily tasks with your long-term career roadmap.',
+      caution: 'Avoid overpromising tight deadlines without buffer time.',
+    },
+    financeTa: {
+      auspicious: 'குரு அருளால் நியாயமான வழிகளில் தனலாபம் மற்றும் தான தர்மம் நிகழும்.',
+      neutral: 'கல்வி மற்றும் சுய வளர்ச்சிக்கான செலவுகள் பயனுள்ளதாக இருக்கும்.',
+      caution: 'பயணச் செலவுகள் எதிர்பார்த்ததை விடச் சற்று அதிகரிக்கலாம்.',
+    },
+    financeEn: {
+      auspicious: 'Ethical earnings and charitable goodwill bring peace and growth.',
+      neutral: 'Spending on books, courses, or skill upgrades pays off.',
+      caution: 'Budget extra buffer for travel or commuting costs.',
+    },
+    familyTa: {
+      auspicious: 'ஆலய தரிசனம் மற்றும் பெரியோர் ஆசியால் குடும்பத்தில் மகிழ்ச்சி பொங்கும்.',
+      neutral: 'ஆன்மிக நூல் வாசிப்பு மனத் தெளிவைத் தரும்.',
+      caution: 'தொடை, மூட்டு வலி தவிர்க்க மிதமான உடற்பயிற்சி செய்யவும்.',
+    },
+    familyEn: {
+      auspicious: 'Temple visits and elders’ blessings bring joy to the household.',
+      neutral: 'Reading uplifting literature brings evening serenity.',
+      caution: 'Gentle stretching helps prevent joint or leg stiffness.',
+    },
+  },
+  makaram: {
+    baseNum: 8,
+    colorTa: 'கருநீலம்',
+    colorEn: 'Royal Blue',
+    careerTa: {
+      auspicious: 'கடின உழைப்பிற்கு ஏற்ற அங்கீகாரமும் தொழில் நிலைத்தன்மையும் கிடைக்கும்.',
+      neutral: 'ஒழுங்குடனும் நேரக் கட்டுப்பாட்டுடனும் பணிகளை முடிப்பது சிறப்பு.',
+      caution: 'பணிச் சுமையைத் தனி ஆளாகச் சுமக்காமல் குழுவுடன் பகிர்ந்து கொள்ளுங்கள்.',
+    },
+    careerEn: {
+      auspicious: 'Disciplined hard work earns lasting credibility and promotions.',
+      neutral: 'Punctuality and structured planning keep operations steady.',
+      caution: 'Delegate routine tasks instead of carrying everything alone.',
+    },
+    financeTa: {
+      auspicious: 'நிலம், கட்டுமானம் மற்றும் சேமிப்புத் திட்டங்களில் நிலையான வளர்ச்சி உண்டு.',
+      neutral: 'பழைய பாக்கிகளை வசூலிப்பதில் நிதான வெற்றி கிட்டும்.',
+      caution: 'அவசரத் தேவைக்கான அவசர நிதியைச் செலவழிக்காமல் காக்கவும்.',
+    },
+    financeEn: {
+      auspicious: 'Real estate, infrastructure, and fixed savings grow reliably.',
+      neutral: 'Steady progress in recovering old receivables.',
+      caution: 'Keep emergency reserves untouched today.',
+    },
+    familyTa: {
+      auspicious: 'குடும்பப் பொறுப்புகளைச் சிறப்பாக நிறைவேற்றிப் பாராட்டு பெறுவீர்கள்.',
+      neutral: 'வீட்டுப் பெரியவர்களின் உடல் நலனில் அக்கறை காட்டுங்கள்.',
+      caution: 'முழங்கால் மற்றும் எலும்பு ஆரோக்கியத்திற்கு கால்சியம் சத்துள்ள உணவு தேவை.',
+    },
+    familyEn: {
+      auspicious: 'Fulfilling family duties earns quiet appreciation.',
+      neutral: 'Check in on senior family members’ comfort and medicines.',
+      caution: 'Prioritize posture and calcium-rich meals for bone comfort.',
+    },
+  },
+  kumbam: {
+    baseNum: 8,
+    colorTa: 'ஊதா / நீலம்',
+    colorEn: 'Indigo Blue',
+    careerTa: {
+      auspicious: 'புதுமையான சிந்தனை, தொழில்நுட்பம் மற்றும் சமூகப் பணிகளில் பாராட்டு கிட்டும்.',
+      neutral: 'குழுப் பணிகளில் புதிய கருத்துக்களைத் தயங்காமல் முன்வையுங்கள்.',
+      caution: 'விதிகளை மீறாமல் நிறுவன நடைமுறைகளை மதித்துச் செயல்படுங்கள்.',
+    },
+    careerEn: {
+      auspicious: 'Innovation, technology, and community projects gain momentum.',
+      neutral: 'Share fresh ideas constructively during team standups.',
+      caution: 'Follow standard organizational protocols carefully.',
+    },
+    financeTa: {
+      auspicious: 'நண்பர்கள் மற்றும் நெட்வொர்க் மூலம் எதிர்பாராத லாப வாய்ப்பு அமையும்.',
+      neutral: 'தொழில்நுட்பம் சார்ந்த செலவுகள் தேவைக்கேற்ப இருக்கும்.',
+      caution: 'நண்பர்களிடம் பெரிய அளவில் கடன் கொடுக்கல் வாங்கல் தவிர்க்கவும்.',
+    },
+    financeEn: {
+      auspicious: 'Professional networks open promising income avenues.',
+      neutral: 'Measured spending on gadgets or subscriptions stays balanced.',
+      caution: 'Keep friendships separate from large financial loans.',
+    },
+    familyTa: {
+      auspicious: 'சமூக சேவையும் நண்பர்களின் சந்திப்பும் மன மகிழ்ச்சி தரும்.',
+      neutral: 'குடும்பத்தினரின் தனிப்பட்ட விருப்பங்களுக்கு மதிப்பளியுங்கள்.',
+      caution: 'இரத்த ஓட்டம் சீராக இருக்கப் போதுமான நடைப்பயிற்சி அவசியம்.',
+    },
+    familyEn: {
+      auspicious: 'Social service and thoughtful friend meetups bring joy.',
+      neutral: 'Respect personal space and differing hobbies at home.',
+      caution: 'Keep legs active with periodic breaks from sitting.',
+    },
+  },
+  meenam: {
+    baseNum: 3,
+    colorTa: 'வெளிர் மஞ்சள்',
+    colorEn: 'Soft Gold',
+    careerTa: {
+      auspicious: 'கலை, ஆன்மிகம், கல்வி மற்றும் கற்பனைத் திறன் சார்ந்த பணிகள் சிறக்கும்.',
+      neutral: 'அமைதியான சூழலில் படைப்பாற்றல் மிக்க பணிகளைச் செய்யுங்கள்.',
+      caution: 'பகல் கனவு காணாமல் அன்றைய முக்கியக் காலக்கெடுவைக் கவனியுங்கள்.',
+    },
+    careerEn: {
+      auspicious: 'Arts, teaching, counseling, and creative planning flourish.',
+      neutral: 'Quiet focus unlocks thoughtful, high-quality work.',
+      caution: 'Stay anchored to practical deadlines today.',
+    },
+    financeTa: {
+      auspicious: 'புண்ணிய காரியங்களுக்கும் குடும்ப நலனுக்கும் சுபச் செலவுகள் நிகழும்.',
+      neutral: 'சேமிப்பும் தர்மமும் மன நிறைவைத் தரும்.',
+      caution: 'நன்கு தெரியாத புதிய நபர்களை நம்பிப் பணம் கொடுக்க வேண்டாம்.',
+    },
+    financeEn: {
+      auspicious: 'Meaningful spending on family welfare or charity brings fulfillment.',
+      neutral: 'Steady finances support calm day-to-day living.',
+      caution: 'Verify credentials before paying unfamiliar vendors.',
+    },
+    familyTa: {
+      auspicious: 'இறை பக்தியும் குடும்ப அமைதியும் இல்லத்தில் நிறைந்திருக்கும்.',
+      neutral: 'இசை மற்றும் தியானம் மன அழுத்தத்தை நீக்கும்.',
+      caution: 'பாத ஆரோக்கியம் மற்றும் தூக்கத்தின் தரத்தில் கவனம் செலுத்துங்கள்.',
+    },
+    familyEn: {
+      auspicious: 'Spiritual serenity and gentle affection fill the home.',
+      neutral: 'Devotional music or meditation brings restful sleep.',
+      caution: 'Wear comfortable footwear and unwind before bedtime.',
+    },
+  },
+};
+
+export function getDetailedRasiPalan(
+  rasiKey: string,
+  rawWord: string,
+  weekday: number,
+  locale: Locale
+): DetailedRasiInsight {
+  const insight = getRasiPalanInsight(rawWord, locale);
+  const profile = RASI_PROFILES[rasiKey] || RASI_PROFILES.mesham;
+  const isTa = locale === 'ta';
+  const luckyNumber = ((profile.baseNum + weekday) % 9) + 1;
+
+  return {
+    word: insight.word,
+    tone: insight.tone,
+    summary: insight.guidance,
+    career: isTa ? profile.careerTa[insight.tone] : profile.careerEn[insight.tone],
+    finance: isTa ? profile.financeTa[insight.tone] : profile.financeEn[insight.tone],
+    familyHealth: isTa ? profile.familyTa[insight.tone] : profile.familyEn[insight.tone],
+    luckyNumber,
+    luckyColor: isTa ? profile.colorTa : profile.colorEn,
+  };
+}

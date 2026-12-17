@@ -13,7 +13,7 @@ import {
   translateParigaram,
   translatePanchangamPhrase,
   translateObservanceList,
-  getRasiPalanInsight,
+  getDetailedRasiPalan,
   computeDayPlanetaryHoras,
   buildDailyBriefing,
 } from '@/lib/panchangamEngine';
@@ -85,6 +85,17 @@ export const DailyCalendarCard: React.FC<DailyCalendarCardProps> = ({ day, local
       : 'None today';
 
   const briefing = buildDailyBriefing(day);
+  const rawNallaMorn = (day.auspicious_timings?.nalla_neram_morning || '').trim();
+  const rawNallaEve = (day.auspicious_timings?.nalla_neram_evening || '').trim();
+  const rawGowriMorn = (day.auspicious_timings?.gowri_morning || '').trim();
+  const rawGowriEve = (day.auspicious_timings?.gowri_evening || '').trim();
+
+  const isAfternoonSecondSlot = /^(12|01|02|03):/.test(rawNallaEve);
+  const secondNallaLabel = isAfternoonSecondSlot
+    ? (isTa ? 'பிற்பகல் / மாலை' : 'Afternoon / Eve')
+    : dict.evening;
+  const emptyTimingLabel = isTa ? 'இன்று இல்லை' : 'Not scheduled';
+
   const horas = computeDayPlanetaryHoras(day.weekday, sunrise, sunset);
 
   return (
@@ -98,6 +109,8 @@ export const DailyCalendarCard: React.FC<DailyCalendarCardProps> = ({ day, local
               src="/images/calendar_banner.jpg"
               alt={isTa ? 'பாரம்பரிய கோயில் பின்னணி' : 'Traditional Temple Artwork'}
               fill
+              sizes="(max-width: 768px) 100vw, 1100px"
+              quality={65}
               className="object-cover"
               priority
             />
@@ -254,11 +267,11 @@ export const DailyCalendarCard: React.FC<DailyCalendarCardProps> = ({ day, local
                 <div className="space-y-1 text-xs sm:text-sm font-bold text-[#14532D]">
                   <div className="flex justify-between">
                     <span className="text-[#166534] font-semibold">{dict.morning}:</span>
-                    <span>{day.auspicious_timings?.nalla_neram_morning || '09:15 - 10:15'}</span>
+                    <span>{rawNallaMorn && rawNallaMorn !== '-' ? rawNallaMorn : emptyTimingLabel}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-[#166534] font-semibold">{dict.evening}:</span>
-                    <span>{day.auspicious_timings?.nalla_neram_evening || '04:45 - 05:45'}</span>
+                    <span className="text-[#166534] font-semibold">{secondNallaLabel}:</span>
+                    <span>{rawNallaEve && rawNallaEve !== '-' ? rawNallaEve : emptyTimingLabel}</span>
                   </div>
                 </div>
               </div>
@@ -278,11 +291,11 @@ export const DailyCalendarCard: React.FC<DailyCalendarCardProps> = ({ day, local
                 <div className="space-y-1 text-xs sm:text-sm font-bold text-[#78350F]">
                   <div className="flex justify-between">
                     <span className="text-[#92400E] font-semibold">{dict.morning}:</span>
-                    <span>{day.auspicious_timings?.gowri_morning || '10:45 - 11:45'}</span>
+                    <span>{rawGowriMorn && rawGowriMorn !== '-' ? rawGowriMorn : emptyTimingLabel}</span>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-[#92400E] font-semibold">{dict.evening}:</span>
-                    <span>{day.auspicious_timings?.gowri_evening || '06:30 - 07:30'}</span>
+                    <span>{rawGowriEve && rawGowriEve !== '-' ? rawGowriEve : emptyTimingLabel}</span>
                   </div>
                 </div>
               </div>
@@ -449,7 +462,7 @@ export const DailyCalendarCard: React.FC<DailyCalendarCardProps> = ({ day, local
                 const rawPalan = day.rasipalan
                   ? day.rasipalan[key as keyof typeof day.rasipalan] || 'நன்மை'
                   : 'நன்மை';
-                const insight = getRasiPalanInsight(rawPalan, locale);
+                const insight = getDetailedRasiPalan(key, rawPalan, day.weekday, locale);
                 const badgeClass =
                   insight.tone === 'auspicious'
                     ? 'bg-emerald-100 text-emerald-900 border-emerald-300'
@@ -460,10 +473,10 @@ export const DailyCalendarCard: React.FC<DailyCalendarCardProps> = ({ day, local
                 return (
                   <div
                     key={key}
-                    className="p-3 sm:p-3.5 rounded-2xl bg-[#FFFDF8] border-2 border-[#EBDCCF] hover:border-[#D4AF37] hover:shadow-md transition-all flex items-start space-x-2.5 group"
+                    className="p-3.5 rounded-2xl bg-[#FFFDF8] border-2 border-[#EBDCCF] hover:border-[#D4AF37] hover:shadow-md transition-all flex items-start space-x-2.5 group"
                   >
                     <RasiIcon rasiKey={key} />
-                    <div className="min-w-0 flex-1 space-y-1">
+                    <div className="min-w-0 flex-1 space-y-1.5">
                       <div className="flex items-center justify-between gap-1.5">
                         <span className="text-xs sm:text-sm font-black text-[#8B1515] truncate group-hover:text-[#C93B2B] transition-colors">
                           {name}
@@ -472,13 +485,50 @@ export const DailyCalendarCard: React.FC<DailyCalendarCardProps> = ({ day, local
                           {insight.word}
                         </span>
                       </div>
-                      <p className="text-[11px] sm:text-xs text-[#5C5256] leading-snug">
-                        {insight.guidance}
+                      <p className="text-[11px] sm:text-xs font-semibold text-[#1F1517] leading-snug">
+                        {insight.summary}
                       </p>
+                      <div className="text-[11px] text-[#5C5256] space-y-0.5 leading-snug">
+                        <p><strong>{isTa ? 'தொழில்:' : 'Work:'}</strong> {insight.career}</p>
+                        <p><strong>{isTa ? 'நிதி:' : 'Finance:'}</strong> {insight.finance}</p>
+                        <p><strong>{isTa ? 'குடும்பம்/நலம்:' : 'Home/Health:'}</strong> {insight.familyHealth}</p>
+                      </div>
+                      <div className="flex flex-wrap gap-2 pt-1 text-[10px] font-bold text-[#8B1515]">
+                        <span className="px-2 py-0.5 rounded-md bg-[#FFF9F0] border border-[#EBDCCF]">
+                          {isTa ? `அதிர்ஷ்ட எண்: ${insight.luckyNumber}` : `Lucky #: ${insight.luckyNumber}`}
+                        </span>
+                        <span className="px-2 py-0.5 rounded-md bg-[#FFF9F0] border border-[#EBDCCF]">
+                          {isTa ? `நிறம்: ${insight.luckyColor}` : `Color: ${insight.luckyColor}`}
+                        </span>
+                      </div>
                     </div>
                   </div>
                 );
               })}
+            </div>
+
+            {/* Rasi Palan & Panchangam Calculation Transparency Note */}
+            <div className="p-3.5 rounded-2xl bg-[#FFF9F0] border border-[#EBDCCF] text-[11px] sm:text-xs text-[#5C5256] leading-relaxed space-y-1.5">
+              <p>
+                <strong className="text-[#8B1515]">{isTa ? 'கணிப்பு அடிப்படை & நகர மாற்றம்:' : 'Calculation Basis & City Timing:'}</strong>{' '}
+                {isTa
+                  ? 'மேற்கண்ட பஞ்சாங்க நேரங்கள் இந்திய நேரப்படி (Asia/Kolkata) சென்னையை (13.08° N, 80.27° E) மையமாகக் கொண்ட வாக்கிய பஞ்சாங்க முறைப்படி வழங்கப்பட்டுள்ளன. பிற நகரங்கள் மற்றும் வெளிநாடுகளுக்கான உள்ளூர் நேர மாற்றத்தை அறிய '
+                  : 'Timings shown above follow traditional Vakya Panchangam conventions for IST (Asia/Kolkata) centered on Chennai (13.08° N, 80.27° E). For local sunrise adjustments in other cities, use our '}
+                <Link href={`/${locale}/tools/nalla-neram-finder`} className="font-bold text-[#8B1515] underline hover:text-[#700C0C]">
+                  {isTa ? 'நகர வாரியான நல்ல நேரம் தேடி' : 'City Nalla Neram & Hora Finder'}
+                </Link>.
+              </p>
+              <p>
+                <strong className="text-[#8B1515]">{isTa ? 'ராசிபலன் பொறுப்புத் துறப்பு:' : 'Rasi Palan Disclaimer:'}</strong>{' '}
+                {isTa
+                  ? 'இங்குள்ள தினசரி ராசிபலன் பொதுவான சந்திர சஞ்சாரத்தை அடிப்படையாகக் கொண்ட கலாச்சார மற்றும் தகவல் வழிகாட்டுதல் மட்டுமே; இது தனிநபர் ஜாதகப் பலன் அல்லது உறுதியான கணிப்பு அல்ல.'
+                  : 'Daily Rasi Palan reflects general lunar transit themes for informational and cultural reading only, not guaranteed outcomes or personalized astrological advice.'}
+              </p>
+              <p className="pt-1 border-t border-[#EBDCCF]/70 text-[10px] sm:text-[11px] font-bold text-[#8B1515]">
+                {isTa
+                  ? 'தரவு கடைசியாகச் சரிபார்க்கப்பட்டது: டிசம்பர் 2026 (2026–2027 வாக்கிய பஞ்சாங்கத் தொகுப்பு)'
+                  : 'Last Data Updated & Verified: December 2026 (2026–2027 Vakya Panchangam Dataset)'}
+              </p>
             </div>
           </section>
 

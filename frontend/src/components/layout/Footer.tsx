@@ -142,6 +142,11 @@ export const Footer: React.FC<FooterProps> = ({ locale }) => {
                   {dict.disclaimer}
                 </Link>
               </li>
+              <li>
+                <Link href={`/${locale}/editorial-policy`} className="hover:text-[#8B1515] hover:underline font-semibold transition-colors">
+                  {isTa ? 'ஆசிரியர் கொள்கை' : 'Editorial Policy'}
+                </Link>
+              </li>
             </ul>
           </div>
         </div>

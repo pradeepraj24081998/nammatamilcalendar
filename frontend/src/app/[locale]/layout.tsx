@@ -26,7 +26,7 @@ export default async function LocaleLayout({
     url: 'https://nammatamilcalendar.in',
     potentialAction: {
       '@type': 'SearchAction',
-      target: 'https://nammatamilcalendar.in/festivals?q={search_term_string}',
+      target: `https://nammatamilcalendar.in/${locale}/festivals?q={search_term_string}`,
       'query-input': 'required name=search_term_string',
     },
   };

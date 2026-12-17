@@ -29,19 +29,6 @@ export const metadata: Metadata = {
   },
   description:
     'நம்ம தமிழ் காலண்டர் - நாள்தோறும் துல்லியமான தமிழ் பஞ்சாங்கம், நல்ல நேரம், கௌரி நல்ல நேரம், ராகு காலம், எமகண்டம், தினசரி ராசிபலன் மற்றும் பண்டிகை விசேஷங்கள்.',
-  keywords: [
-    'Tamil Calendar 2026',
-    'Tamil Calendar 2027',
-    'Daily Tamil Calendar',
-    'தமிழ் காலண்டர் 2026',
-    'தமிழ் காலண்டர் 2027',
-    'Namma Tamil Calendar',
-    'Tamil Panchangam',
-    'Nalla Neram',
-    'Muhurtham Dates',
-    'Tamil Festivals',
-    'Rasipalan',
-  ],
   manifest: '/manifest.json',
   appleWebApp: {
     capable: true,
@@ -71,6 +58,12 @@ export const metadata: Metadata = {
     locale: 'ta_IN',
     url: 'https://nammatamilcalendar.in',
     siteName: 'Namma Tamil Calendar',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'நம்ம தமிழ் காலண்டர் | Namma Tamil Calendar — Daily Tamil Calendar & Panchangam',
+    description:
+      'நம்ம தமிழ் காலண்டர் - நாள்தோறும் துல்லியமான தமிழ் பஞ்சாங்கம், நல்ல நேரம், கௌரி நல்ல நேரம், ராகு காலம், எமகண்டம், தினசரி ராசிபலன் மற்றும் பண்டிகை விசேஷங்கள்.',
   },
 };
 

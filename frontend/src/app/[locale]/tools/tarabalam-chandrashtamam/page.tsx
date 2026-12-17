@@ -82,10 +82,21 @@ export default async function TarabalamPage({
               {isTa ? 'தாராபலம் என்றால் என்ன? 9 தாரைகள் விளக்கம்' : 'What is Tarabalam? The 9 Star Cycles Explained'}
             </h2>
           </div>
-          <p className="text-[#29262A] text-xs sm:text-sm leading-relaxed">
+            <p className="text-[#29262A] text-xs sm:text-sm leading-relaxed">
             {isTa
               ? 'உங்கள் ஜென்ம நட்சத்திரத்தில் இருந்து அன்றைய நட்சத்திரம் வரை எண்ணும்போது வரும் எண்ணை 9-ஆல் வகுக்கக் கிடைக்கும் மீதியே தாராபலம் ஆகும். இதில் 2 (சம்பத்), 4 (க்ஷேமம்), 6 (சாதகம்), 8 (மைத்ரம்), 9 (பரம மைத்ரம்) ஆகிய 5 தாரைகள் சுப பலன் தருபவை. 1 (ஜென்ம), 3 (விபத்), 5 (பிரத்யக்), 7 (வத) ஆகிய தாரைகளில் முக்கியப் புதிய முயற்சிகளைத் தவிர்த்து இறை வழிபாட்டுடன் செயல்படுவது சிறந்தது.'
               : 'Tarabalam measures daily cosmic resonance by counting from your birth Nakshatra to the prevailing Nakshatra of the day and dividing by nine. The 2nd (Sampat), 4th (Kshema), 6th (Sadhaka), 8th (Mitra), and 9th (Parama Mitra) Taras are considered highly propitious for launches, travel, and ceremonies.'}
+          </p>
+        </div>
+
+        <div className="space-y-2 pt-3 border-t border-[#EBDCCF]">
+          <h3 className="text-sm sm:text-base font-black text-[#8B1515]">
+            {isTa ? 'செய்முறை உதாரணம் & கணிப்பு வரம்பு' : 'Worked Example & Practical Limits'}
+          </h3>
+          <p className="text-xs sm:text-sm text-[#5C5256] leading-relaxed">
+            {isTa
+              ? 'உதாரணமாக, உங்கள் பிறந்த நட்சத்திரம் "ரோகிணி" எனில், அன்றைய நட்சத்திரம் "அஸ்தம்" ஆக இருந்தால் எண்ணிக்கை 10 ➔ 9-ஆல் வகுக்க மீதி 1 (ஜென்ம தாரை). ஆனால் அன்றைய நட்சத்திரம் "சுவாதி" எனில் எண்ணிக்கை 12 ➔ மீதி 3 (விபத் தாரை). நட்சத்திரம் மதியம் மாறும்போது, நீங்கள் செயலைத் தொடங்கும் நேரத்தில் நடப்பில் உள்ள நட்சத்திரத்தை வைத்துச் சரிபார்ப்பதே சரியான முறை.'
+              : 'For example, if your birth star is Rohini and today’s star is Swathi, the count is 12 (remainder 3 = Vipat Tara, caution). When a Nakshatra transitions mid-day, check the star prevailing at the exact hour of your planned activity.'}
           </p>
         </div>
 
@@ -96,17 +107,31 @@ export default async function TarabalamPage({
               {isTa ? 'அடிக்கடி கேட்கப்படும் கேள்விகள்' : 'Frequently Asked Questions'}
             </h3>
           </div>
-          <div className="p-3.5 rounded-xl bg-[#FFFDF8] border border-[#EBDCCF] space-y-1 text-xs sm:text-sm">
-            <span className="font-bold text-[#8B1515] block">
-              {isTa
-                ? 'தாராபலம் சாதகமாக இருந்தாலும் சந்திராஷ்டமம் இருந்தால் என்ன செய்வது?'
-                : 'What if Tarabalam is favorable while Chandrashtamam is active?'}
-            </span>
-            <p className="text-[#5C5256]">
-              {isTa
-                ? 'பொதுவாகச் சந்திராஷ்டம நாட்களில் புதிய பெரிய ஒப்பந்தங்கள், திருமணப் பேச்சு மற்றும் நீண்ட தூரப் பயணங்களைத் தவிர்ப்பதே பாதுகாப்பானது. வழக்கமான பணிகளை அமைதியாகத் தொடரலாம்.'
-                : 'Traditional Tamil Panchangam gives priority to avoiding Chandrashtamam for irreversible milestones like weddings or major contracts, while routine daily duties can proceed calmly.'}
-            </p>
+          <div className="space-y-2">
+            <div className="p-3.5 rounded-xl bg-[#FFFDF8] border border-[#EBDCCF] space-y-1 text-xs sm:text-sm">
+              <span className="font-bold text-[#8B1515] block">
+                {isTa
+                  ? '1. தாராபலம் சாதகமாக இருந்தாலும் சந்திராஷ்டமம் இருந்தால் என்ன செய்வது?'
+                  : '1. What if Tarabalam is favorable while Chandrashtamam is active?'}
+              </span>
+              <p className="text-[#5C5256]">
+                {isTa
+                  ? 'பொதுவாகச் சந்திராஷ்டம நாட்களில் புதிய பெரிய ஒப்பந்தங்கள், திருமணப் பேச்சு மற்றும் நீண்ட தூரப் பயணங்களைத் தவிர்ப்பதே பாதுகாப்பானது. வழக்கமான பணிகளை அமைதியாகத் தொடரலாம்.'
+                  : 'Traditional Tamil Panchangam gives priority to avoiding Chandrashtamam for irreversible milestones like weddings or major contracts, while routine daily duties can proceed calmly.'}
+              </p>
+            </div>
+            <div className="p-3.5 rounded-xl bg-[#FFFDF8] border border-[#EBDCCF] space-y-1 text-xs sm:text-sm">
+              <span className="font-bold text-[#8B1515] block">
+                {isTa
+                  ? '2. பிறந்த நட்சத்திரம் தெரியாவிட்டால் எவ்வாறு பார்ப்பது?'
+                  : '2. What if I do not know my birth Nakshatra?'}
+              </span>
+              <p className="text-[#5C5256]">
+                {isTa
+                  ? 'உங்கள் பிறந்த தேதி, நேரம் மற்றும் ஊரின் அடிப்படையில் உங்கள் ஜனன ஜாதகத்தில் சந்திரன் நின்ற நட்சத்திரத்தைப் பார்த்துத் தெரிந்துகொள்ளலாம்.'
+                  : 'You can find your Janma Nakshatra from your birth chart (Jathagam) based on your birth date, time, and place.'}
+              </p>
+            </div>
           </div>
         </div>
       </div>

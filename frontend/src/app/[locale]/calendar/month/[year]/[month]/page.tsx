@@ -174,6 +174,8 @@ export default async function MonthPage({
   const amavasaiDays = days.filter((d) => (d.day_auspicious && d.day_auspicious.includes('அமாவாசை')) || (d.festival_info && d.festival_info.includes('அமாவாசை')));
   const pournamiDays = days.filter((d) => (d.day_auspicious && d.day_auspicious.includes('பௌர்ணமி')) || (d.festival_info && d.festival_info.includes('பௌர்ணமி')));
   const pradoshamDays = days.filter((d) => (d.day_auspicious && d.day_auspicious.includes('பிரதோஷம்')) || (d.festival_info && d.festival_info.includes('பிரதோஷம்')));
+  const ekadashiDays = days.filter((d) => (d.day_auspicious && d.day_auspicious.includes('ஏகாதசி')) || (d.festival_info && d.festival_info.includes('ஏகாதசி')));
+  const govtHolidayDays = days.filter((d) => (d.festival_addon && d.festival_addon.includes('அரசு விடுமுறை')) || (d.festival_info && d.festival_info.includes('அரசு விடுமுறை')));
 
   const distinctTamilMonths = Array.from(
     new Set(days.map((d) => translateTamilMonth(d.tamil_month, locale)).filter(Boolean))
@@ -216,6 +218,19 @@ export default async function MonthPage({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchemaJSONLD) }}
       />
+
+      {/* Breadcrumb Navigation */}
+      <nav aria-label="Breadcrumb" className="flex items-center space-x-1.5 text-xs font-bold text-[#5C5256]">
+        <Link href={`/${locale}`} className="hover:text-[#8B1515] transition-colors">
+          {isTa ? 'முகப்பு' : 'Home'}
+        </Link>
+        <span>/</span>
+        <Link href={`/${locale}/calendar/year/${yearNum}`} className="hover:text-[#8B1515] transition-colors">
+          {isTa ? `${yearNum} காலண்டர்` : `${yearNum} Calendar`}
+        </Link>
+        <span>/</span>
+        <span className="text-[#8B1515]">{monthName}</span>
+      </nav>
 
       {/* Header Banner */}
       <div className="bg-gradient-to-r from-[#700C0C] via-[#8B1515] to-[#700C0C] text-white p-6 sm:p-8 rounded-3xl shadow-xl border-b-4 border-[#FFD700] space-y-3">
@@ -317,6 +332,30 @@ export default async function MonthPage({
             </span>
             <span className="text-sm font-black text-[#1F1517] block">
               {pradoshamDays.length > 0 ? pradoshamDays.map((d) => d.date).join(', ') : (isTa ? 'இம்மாதத்தில் இல்லை' : 'None in this month')}
+            </span>
+          </div>
+
+          {/* Ekadashi */}
+          <div className="p-4 rounded-2xl bg-[#FFFDF8] border border-[#EBDCCF] space-y-1">
+            <span className="text-xs font-bold text-emerald-800 uppercase tracking-wider flex items-center space-x-1.5">
+              <Sparkles className="w-3.5 h-3.5 text-emerald-700" />
+              <span>{isTa ? 'ஏகாதசி விரத நாட்கள்' : 'Ekadashi Dates'}</span>
+            </span>
+            <span className="text-sm font-black text-[#1F1517] block">
+              {ekadashiDays.length > 0 ? ekadashiDays.map((d) => d.date).join(', ') : (isTa ? 'இம்மாதத்தில் இல்லை' : 'None in this month')}
+            </span>
+          </div>
+
+          {/* Government Holidays */}
+          <div className="p-4 rounded-2xl bg-[#FFFDF8] border border-[#EBDCCF] space-y-1 sm:col-span-2">
+            <span className="text-xs font-bold text-[#8B1515] uppercase tracking-wider flex items-center space-x-1.5">
+              <Calendar className="w-3.5 h-3.5 text-[#8B1515]" />
+              <span>{isTa ? 'அரசு விடுமுறை & முக்கிய தினங்கள்' : 'Public Holidays & Key Observances'}</span>
+            </span>
+            <span className="text-sm font-black text-[#1F1517] block">
+              {govtHolidayDays.length > 0
+                ? govtHolidayDays.map((d) => `${d.date} (${d.festival_info || d.festival_addon})`).join(' • ')
+                : (isTa ? 'இம்மாதத்தில் தனி அரசு விடுமுறை இல்லை' : 'No listed public holidays in this month')}
             </span>
           </div>
         </div>

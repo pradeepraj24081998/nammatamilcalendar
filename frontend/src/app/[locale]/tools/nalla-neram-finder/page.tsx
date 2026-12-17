@@ -74,13 +74,24 @@ export default async function NallaNeramFinderPage({
           <div className="flex items-center space-x-2 text-[#8B1515]">
             <Sparkles className="w-5 h-5 text-[#8B1515]" />
             <h2 className="text-lg sm:text-xl font-black">
-              {isTa ? 'சுப நேரம் தேர்ந்தெடுக்கும் முறை' : 'How to Pick Auspicious Timings'}
+              {isTa ? 'நகர வாரியான சுப நேரம் & ஹோரை பார்க்கும் முறை' : 'How to Use City Nalla Neram & Hora Finder'}
             </h2>
           </div>
           <p className="text-[#29262A] text-xs sm:text-sm leading-relaxed">
             {isTa
-              ? 'முக்கியமான தொலைபேசி உரையாடல்கள், நேர்காணல்கள், புதிய வேலைகள் அல்லது பயணங்களை நல்ல நேரம் அல்லது கௌரி நல்ல நேரத்தில் தொடங்க வேண்டும். அதே சமயம், இராகு காலம் மற்றும் எமகண்ட நேரங்களைத் தவிர்க்க வேண்டும்.'
-              : 'Important contracts, interviews, registrations, or journeys are best commenced during prevailing Nalla Neram or Gowri auspicious windows, taking special care to steer clear of Rahu Kalam.'}
+              ? 'முதலில் தேதியைத் தேர்வு செய்து, பின்னர் உங்கள் நகரத்தை (சென்னை, மதுரை, கோயம்புத்தூர், சிங்கப்பூர், மலேசியா, லண்டன் போன்றவை) தேர்ந்தெடுக்கவும். சென்னை அடிப்படை நேரத்தில் இருந்து உங்கள் நகரத்தின் சூரிய உதய வேறுபாட்டிற்கு ஏற்ப நல்ல நேரம், இராகு காலம், எமகண்டம் மற்றும் 12 மணி நேர நவகிரக ஹோரைகள் தானாகவே சரிசெய்து காட்டப்படும்.'
+              : 'Pick your target date and select your city (Chennai, Madurai, Coimbatore, Singapore, Kuala Lumpur, Dubai, London, etc.). Timings automatically shift by local sunrise offset from Chennai IST, giving you local Nalla Neram, Rahu Kalam, and all 12 daytime Planetary Horas.'}
+          </p>
+        </div>
+
+        <div className="space-y-2 pt-3 border-t border-[#EBDCCF]">
+          <h3 className="text-sm sm:text-base font-black text-[#8B1515]">
+            {isTa ? 'செய்முறை உதாரணம் & நேர வரம்புகள்' : 'Worked Example & Important Limits'}
+          </h3>
+          <p className="text-xs sm:text-sm text-[#5C5256] leading-relaxed">
+            {isTa
+              ? 'உதாரணமாக, சென்னையில் காலை நல்ல நேரம் 09:15 – 10:15 எனில், கோயம்புத்தூரில் சூரிய உதயம் சுமார் 13 நிமிடங்கள் தாமதமாக நிகழ்வதால் உள்ளூர் நல்ல நேரம் 09:28 – 10:28 என மாறும். பகல் நேர சுப ஹோரைகளில் குரு, சுக்கிர, புதன் ஹோரைகள் பணம், கல்வி மற்றும் வியாபாரப் பேச்சுவார்த்தைக்குச் சிறந்தவை. திருமண முகூர்த்த நேரங்களை உங்கள் குடும்பப் புரோகிதரிடம் சரிபார்த்து உறுதி செய்யவும்.'
+              : 'For instance, when Chennai Nalla Neram is 09:15–10:15, Coimbatore (+13 min sunrise offset) shifts to 09:28–10:28 local time. Favor Guru, Sukra, or Budha Horas for important meetings, and confirm ceremonial wedding times with a family priest.'}
           </p>
         </div>
 
@@ -95,12 +106,22 @@ export default async function NallaNeramFinderPage({
           <div className="space-y-2 text-xs sm:text-sm">
             <div className="p-3.5 rounded-xl bg-[#FFFDF8] border border-[#EBDCCF] space-y-1">
               <span className="font-bold text-[#8B1515] block">
-                {isTa ? 'கௌரி நல்ல நேரத்தின் முக்கியத்துவம் என்ன?' : 'What is the special virtue of Gowri Nalla Neram?'}
+                {isTa ? '1. கௌரி நல்ல நேரத்தின் முக்கியத்துவம் என்ன?' : '1. What is the special virtue of Gowri Nalla Neram?'}
               </span>
               <p className="text-[#5C5256]">
                 {isTa
                   ? 'பார்வதி தேவியின் திருவருள் பொருந்திய கௌரி நல்ல நேரம் சுப காரியங்களுக்கும், நீண்ட பயணங்களுக்கும் மிகுந்த நன்மைகளைத் தரக்கூடியதாகும்.'
-                  : 'Gowri Nalla Neram is consecrated to Goddess Parvati, providing propitious intervals throughout the day and evening for travel and auspicious agreements.'}
+                  : 'Gowri Nalla Neram offers propitious intervals throughout the day and evening for travel, business, and auspicious agreements.'}
+              </p>
+            </div>
+            <div className="p-3.5 rounded-xl bg-[#FFFDF8] border border-[#EBDCCF] space-y-1">
+              <span className="font-bold text-[#8B1515] block">
+                {isTa ? '2. சில நாட்களில் மாலை நேரத்திற்குப் பதில் 12:30 – 01:30 எனக் காட்டுவது ஏன்?' : '2. Why does the second Nalla Neram show 12:30–01:30 on some days?'}
+              </span>
+              <p className="text-[#5C5256]">
+                {isTa
+                  ? 'வியாழன் போன்ற சில கிழமைகளில் மாலை வேளையில் இராகு காலம் அல்லது எமகண்டம் வருவதால், இரண்டாவது சுப நல்ல நேரம் மதிய வேளையில் அமைந்திருக்கும்.'
+                  : 'On certain weekdays such as Thursdays, afternoon Rahu Kalam/Yamagandam placements shift the second clean Nalla Neram window into the early afternoon.'}
               </p>
             </div>
           </div>

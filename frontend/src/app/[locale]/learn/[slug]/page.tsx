@@ -78,8 +78,8 @@ export default async function GuideArticlePage({
       name: 'Namma Tamil Calendar',
       url: 'https://nammatamilcalendar.in',
     },
-    datePublished: '2026-01-01T00:00:00+05:30',
-    dateModified: '2026-11-11T00:00:00+05:30',
+    datePublished: `${article.publishedDate}T00:00:00+05:30`,
+    dateModified: `${article.lastUpdated}T00:00:00+05:30`,
     mainEntityOfPage: `https://nammatamilcalendar.in/${locale}/learn/${slug}`,
   };
 
@@ -121,7 +121,13 @@ export default async function GuideArticlePage({
     ],
   };
 
-  const otherArticles = Object.values(GUIDES_DATA).filter((a) => a.slug !== slug);
+  const relatedPool = (article.relatedSlugs || [])
+    .map((s) => GUIDES_DATA[s])
+    .filter((a): a is NonNullable<typeof a> => Boolean(a && a.slug !== slug));
+  const fallbackPool = Object.values(GUIDES_DATA).filter(
+    (a) => a.slug !== slug && !relatedPool.some((r) => r.slug === a.slug)
+  );
+  const otherArticles = [...relatedPool, ...fallbackPool].slice(0, 4);
 
   return (
     <article className="max-w-4xl mx-auto space-y-8">
@@ -164,6 +170,17 @@ export default async function GuideArticlePage({
         <p className="text-xs sm:text-sm text-[#FFF9F0]/90 font-medium leading-relaxed max-w-3xl">
           {isTa ? article.summaryTa : article.summaryEn}
         </p>
+        <div className="pt-3 border-t border-white/20 flex flex-wrap items-center gap-3 text-[11px] sm:text-xs font-bold text-[#FFE082]">
+          <span>{isTa ? 'ஆசிரியர் குழு: நம்ம தமிழ் காலண்டர்' : 'By: Namma Tamil Calendar Editorial Desk'}</span>
+          <span className="text-white/40">•</span>
+          <span>{isTa ? 'சரிபார்ப்பு: வாக்கிய பஞ்சாங்க மரபு' : 'Verified: Traditional Vakya Panchangam Conventions'}</span>
+          <span className="text-white/40">•</span>
+          <span>{isTa ? `புதுப்பிப்பு: ${article.lastUpdated}` : `Last Updated: ${article.lastUpdated}`}</span>
+          <span className="text-white/40">•</span>
+          <Link href={`/${locale}/editorial-policy`} className="underline hover:text-white">
+            {isTa ? 'ஆசிரியர் கொள்கை' : 'Editorial Policy'}
+          </Link>
+        </div>
       </div>
 
       {/* Article Body */}
@@ -178,6 +195,53 @@ export default async function GuideArticlePage({
             </div>
           </section>
         ))}
+
+        {/* Reference Table (if provided) */}
+        {article.table && (
+          <section className="space-y-3 border-t-2 border-[#EBDCCF] pt-6">
+            <h2 className="text-lg sm:text-xl font-black text-[#8B1515]">
+              {isTa ? article.table.captionTa : article.table.captionEn}
+            </h2>
+            <div className="overflow-x-auto rounded-2xl border border-[#EBDCCF]">
+              <table className="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead className="bg-[#FFF9F0] text-[#8B1515]">
+                  <tr>
+                    {(isTa ? article.table.headersTa : article.table.headersEn).map((h, i) => (
+                      <th key={i} className="p-3 font-black border-b border-[#EBDCCF] whitespace-nowrap">
+                        {h}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[#EBDCCF]">
+                  {(isTa ? article.table.rowsTa : article.table.rowsEn).map((row, rIdx) => (
+                    <tr key={rIdx} className="hover:bg-[#FFFDF8]">
+                      {row.map((cell, cIdx) => (
+                        <td key={cIdx} className={`p-3 ${cIdx === 0 ? 'font-bold text-[#1F1517]' : 'text-[#5C5256]'}`}>
+                          {cell}
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        )}
+
+        {/* Sources & Traditional Disclaimer */}
+        <section className="p-4 sm:p-5 rounded-2xl bg-[#FFF9F0] border border-[#EBDCCF] space-y-2 text-xs sm:text-sm text-[#5C5256]">
+          <p>
+            <strong className="text-[#8B1515]">{isTa ? 'ஆதாரம் & கணிப்பு முறை:' : 'Sources & Method:'}</strong>{' '}
+            {isTa ? article.sourcesTa : article.sourcesEn}
+          </p>
+          <p>
+            <strong className="text-[#8B1515]">{isTa ? 'குறிப்பு:' : 'Editorial Note:'}</strong>{' '}
+            {isTa
+              ? 'இந்தக் கட்டுரை தமிழ் கலாச்சார மற்றும் பாரம்பரிய பஞ்சாங்க விளக்கத்திற்காக வழங்கப்படுகிறது. தனிப்பட்ட திருமணம் மற்றும் சுப நிகழ்வுகளுக்கு உங்கள் குடும்பப் புரோகிதரிடம் ஆலோசிக்கவும்.'
+              : 'This guide explains traditional Tamil Panchangam and cultural practices for informational reading; consult a family priest for personal ceremonies.'}
+          </p>
+        </section>
 
         {/* FAQ Section */}
         {article.faqs.length > 0 && (

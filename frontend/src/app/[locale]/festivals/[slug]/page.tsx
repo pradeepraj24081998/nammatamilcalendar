@@ -75,11 +75,17 @@ export default async function FestivalDetailPage({
     'chitra-pournami': '2026-05-01T06:00:00+05:30',
     'vaikasi-visakam': '2026-05-30T06:00:00+05:30',
     'aadi-perukku': '2026-08-03T06:00:00+05:30',
+    'aadi-amavasai': '2026-08-12T06:00:00+05:30',
+    'varalakshmi-vratham': '2026-08-21T06:00:00+05:30',
+    'krishna-jayanthi': '2026-09-04T18:00:00+05:30',
     'vinayagar-chaturthi': '2026-09-14T06:00:00+05:30',
     navaratri: '2026-10-11T06:00:00+05:30',
+    'saraswathi-pooja': '2026-10-19T06:00:00+05:30',
     deepavali: '2026-11-08T05:30:00+05:30',
     'kanda-sashti': '2026-11-15T16:00:00+05:30',
     'karthigai-deepam': '2026-11-24T18:00:00+05:30',
+    'vaikunda-ekadashi': '2026-12-20T05:00:00+05:30',
+    'arudra-darshan': '2026-12-24T05:00:00+05:30',
   };
 
   // Schema.org structured data
@@ -183,6 +189,17 @@ export default async function FestivalDetailPage({
         <p className="text-xs sm:text-sm text-[#FFF9F0]/90 font-medium leading-relaxed max-w-3xl">
           {isTa ? fest.subtitleTa : fest.subtitleEn}
         </p>
+        <div className="pt-3 border-t border-white/20 flex flex-wrap items-center gap-3 text-[11px] sm:text-xs font-bold text-[#FFE082]">
+          <span>{isTa ? 'தொகுப்பு: நம்ம தமிழ் காலண்டர் ஆசிரியர் குழு' : 'By: Namma Tamil Calendar Editorial Desk'}</span>
+          <span className="text-white/40">•</span>
+          <span>{isTa ? '2026–2027 தரவு சரிபார்ப்பு' : 'Verified for 2026–2027 Dataset'}</span>
+          <span className="text-white/40">•</span>
+          <span>{isTa ? 'புதுப்பிப்பு: டிசம்பர் 2026' : 'Last Updated: December 2026'}</span>
+          <span className="text-white/40">•</span>
+          <Link href={`/${locale}/editorial-policy`} className="underline hover:text-white">
+            {isTa ? 'ஆசிரியர் கொள்கை' : 'Editorial Policy'}
+          </Link>
+        </div>
       </div>
 
       {/* Verified Dates Callout Cards for 2026 and 2027 */}

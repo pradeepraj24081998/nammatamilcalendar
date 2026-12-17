@@ -6,6 +6,7 @@ import { DailyAstroSummaryCard } from '@/components/calendar/DailyAstroSummaryCa
 import { DateSelector } from '@/components/calendar/DateSelector';
 import { AdContainer } from '@/components/ui/AdContainer';
 import { Locale } from '@/lib/types';
+import { isDateIndexable } from '@/lib/dateUtils';
 import type { Metadata } from 'next';
 
 export const revalidate = 86400;
@@ -17,10 +18,13 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale, date } = await params;
   const isEn = locale === 'en';
+  const dayData = await fetchDayCalendar(date);
+  const isSpecial = Boolean(dayData && (dayData.festival_info || dayData.is_muhurtham));
+  const shouldIndex = Boolean(dayData) && isDateIndexable(date, isSpecial);
 
   return {
     title: isEn
-      ? `Tamil Calendar ${date} | Daily Panchangam & Nalla Neram`
+      ? `Tamil Calendar ${date} | Panchangam & Nalla Neram`
       : `தமிழ் காலண்டர் ${date} | நல்ல நேரம் & பஞ்சாங்கம்`,
     description: isEn
       ? `Accurate Tamil calendar details for ${date}: Tamil date, Nalla Neram, Gowri Nalla Neram, Rahu Kalam, Thithi, Nakshatra, and Rasi Palan.`
@@ -33,7 +37,7 @@ export async function generateMetadata({
       },
     },
     robots: {
-      index: false,
+      index: shouldIndex,
       follow: true,
     },
   };

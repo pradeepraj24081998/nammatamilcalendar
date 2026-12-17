@@ -108,6 +108,7 @@ export default async function AboutPage({
       </div>
 
       {/* Editorial Leadership & Creator Info */}
+      {/* TODO_OWNER_INPUT: Add real editorial team bio/photo and physical correspondence address if desired */}
       <section className="p-6 rounded-2xl bg-[#FFF9F0] border-2 border-[#D4AF37]/60 space-y-4">
         <div className="flex items-center space-x-2.5">
           <User className="w-6 h-6 text-[#8B1515]" />

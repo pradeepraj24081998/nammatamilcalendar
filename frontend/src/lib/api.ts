@@ -20,8 +20,8 @@ const data2027: CalendarDay[] = data2027Raw as unknown as CalendarDay[];
 const dayMap2026 = new Map<string, CalendarDay>(data2026.map((d) => [d.date, d]));
 const dayMap2027 = new Map<string, CalendarDay>(data2027.map((d) => [d.date, d]));
 
-export { getTodayISTString } from './dateUtils';
-import { getTodayISTString } from './dateUtils';
+export { getTodayISTString, getTamilYearForDate } from './dateUtils';
+import { getTodayISTString, getTamilYearForDate } from './dateUtils';
 
 /**
  * Algorithmic fallback generator if an out-of-range date is requested
@@ -49,7 +49,7 @@ function createFallbackDay(dateStr: string): CalendarDay {
     weekday,
     tamil_month: 'சித்திரை',
     tamil_date: dayNum,
-    tamil_year: year === 2026 ? 'பராபவ' : year === 2027 ? 'பிலவ' : 'சுபகிருது',
+    tamil_year: getTamilYearForDate(dateStr),
     is_muhurtham: false,
     day_auspicious: 'சுப தினம்',
     festival_info: '',

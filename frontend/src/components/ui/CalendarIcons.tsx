@@ -1,4 +1,5 @@
 import React from 'react';
+import Image from 'next/image';
 
 interface IconProps {
   className?: string;
@@ -91,11 +92,12 @@ export const RasiIcon: React.FC<{ rasiKey: string; className?: string }> = ({
     <div
       className={`relative ${className} rounded-full overflow-hidden shrink-0 border-2 border-[#D4AF37] bg-gradient-to-tr from-amber-100 to-amber-50 shadow-sm group-hover:scale-110 group-hover:shadow-md transition-all duration-200`}
     >
-      <img
+      <Image
         src={imageSrc}
-        alt={rasiKey}
+        alt={`${normKey} rasi icon`}
         width={48}
         height={48}
+        quality={75}
         className="w-full h-full object-cover"
         loading="lazy"
       />

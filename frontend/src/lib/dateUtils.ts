@@ -52,3 +52,40 @@ export function addDays(dateStr: string, offset: number): string {
   const day = String(dt.getDate()).padStart(2, '0');
   return `${year}-${month}-${day}`;
 }
+
+/**
+ * Single source of truth for the traditional Tamil Jovian year (Chithirai 1 / April 14 boundary).
+ * 2025-04-14 to 2026-04-13: விசுவாவசு (Visuvavasu)
+ * 2026-04-14 to 2027-04-13: பராபவ (Parabhava)
+ * 2027-04-14 to 2028-04-13: பிலவங்க (Plavanga)
+ */
+export function getTamilYearForDate(dateStr: string): string {
+  if (dateStr < '2026-04-14') return 'விசுவாவசு';
+  if (dateStr < '2027-04-14') return 'பராபவ';
+  return 'பிலவங்க';
+}
+
+/**
+ * Configurable rolling window for indexing daily calendar pages (/calendar/YYYY-MM-DD).
+ * Defaults to 45 days (approx. current month +/- 1 month) plus special festival/muhurtham days.
+ * Set INDEXABLE_DATE_WINDOW_DAYS=0 in env to noindex all daily pages.
+ */
+export function isDateIndexable(dateStr: string, isSpecialDay = false): boolean {
+  const windowDaysRaw =
+    typeof process !== 'undefined' ? process.env.INDEXABLE_DATE_WINDOW_DAYS : undefined;
+  const windowDays = windowDaysRaw !== undefined ? parseInt(windowDaysRaw, 10) : 45;
+
+  if (isNaN(windowDays) || windowDays <= 0) {
+    return false;
+  }
+  if (isSpecialDay) {
+    return true;
+  }
+
+  const today = new Date(`${getTodayISTString()}T12:00:00`);
+  const target = new Date(`${dateStr}T12:00:00`);
+  if (isNaN(target.getTime())) return false;
+
+  const diffDays = Math.abs(target.getTime() - today.getTime()) / (1000 * 60 * 60 * 24);
+  return diffDays <= windowDays;
+}

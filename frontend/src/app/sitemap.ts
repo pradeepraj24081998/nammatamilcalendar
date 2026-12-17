@@ -23,6 +23,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/privacy-policy',
     '/terms',
     '/disclaimer',
+    '/editorial-policy',
   ];
 
   const festivalSlugs = Object.keys(FESTIVALS_DATA);
