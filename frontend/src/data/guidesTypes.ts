@@ -31,5 +31,5 @@ export interface GuideArticle {
     aTa: string;
     qEn: string;
     aEn: string;
-  }[];
+  }[]; 
 }
