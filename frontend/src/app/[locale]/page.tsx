@@ -17,6 +17,7 @@ import {
 } from '@/lib/panchangamEngine';
 import { GUIDES_DATA } from '@/data/guidesContent';
 import { QuickMonthGrid } from '@/components/calendar/QuickMonthGrid';
+import { WebDevelopmentAdBanner } from '@/components/ads/WebDevelopmentAd';
 import type { Metadata } from 'next';
 
 export const dynamic = 'force-dynamic';
@@ -156,6 +157,9 @@ export default async function HomePage({
 
       {/* 2. Main Daily Calendar Sheet */}
       <DailyCalendarCard day={dayData} locale={locale} />
+
+      {/* 2b. Tamil Web Development Promotional Banner */}
+      <WebDevelopmentAdBanner locale={locale} />
 
       {/* 3. Quick Feature Cards Ribbon */}
       <section aria-label="Quick Calendar Categories" className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-4">

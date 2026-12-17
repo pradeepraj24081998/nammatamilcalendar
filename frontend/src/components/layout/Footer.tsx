@@ -4,6 +4,7 @@ import { Locale } from '@/lib/types';
 import { getDictionary } from '@/lib/i18n';
 import { Calendar, Heart, ShieldAlert, Sparkles, BookOpen, Wrench } from 'lucide-react';
 import { getISTCurrentYearAndMonth } from '@/lib/dateUtils';
+import { WebDevelopmentFooterCard } from '@/components/ads/WebDevelopmentAd';
 
 interface FooterProps {
   locale: Locale;
@@ -150,6 +151,9 @@ export const Footer: React.FC<FooterProps> = ({ locale }) => {
             </ul>
           </div>
         </div>
+
+        {/* Compact Tamil Web Development Promotional Card */}
+        <WebDevelopmentFooterCard locale={locale} />
 
         {/* Bottom Bar */}
         <div className="mt-10 pt-6 border-t border-[#E9E1D8] flex flex-col sm:flex-row items-center justify-between text-xs text-[#5C5256] gap-3">
